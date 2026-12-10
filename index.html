@@ -22,7 +22,6 @@ body{
 }
 button{touch-action:manipulation;user-select:none;-webkit-tap-highlight-color:transparent;}
 
-/* Subtle Normal White Background Effect */
 .white-ambience{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden;transition:opacity 1.1s ease;}
 .white-ambience::before{
   content:"";position:absolute;width:70vmax;height:70vmax;top:-18%;left:-12%;border-radius:50%;
@@ -307,8 +306,8 @@ body.scene-calm .nav-btn-primary:hover{background:rgba(255,255,255,.9);border-co
     <div class="page" data-branch="about-you"><span class="page-label">About you</span><div class="page-content"><p>Sente primeiro, depois pensa aquilo que queres.<br>Tu sabes aquilo que queres, mesmo dizendo que não.</p></div></div>
     <div class="page" data-branch="about-you">
       <div class="page-content bimby-box">
-        <img id="bimby-img" alt="Bimby" class="bimby-photo" style="display:none;">
-        <svg id="bimby-fallback" class="bimby-svg" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" aria-label="Bimby">
+        <img id="bimby-img" src="bimby.jpg" alt="Bimby" class="bimby-photo">
+        <svg id="bimby-fallback" class="bimby-svg" style="display:none;" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" aria-label="Bimby">
           <rect width="120" height="120" fill="#e9e2df"/>
           <ellipse cx="60" cy="74" rx="44" ry="38" fill="#18181b"/>
           <polygon points="24,42 18,12 46,28" fill="#18181b"/>
@@ -362,7 +361,7 @@ body.scene-calm .nav-btn-primary:hover{background:rgba(255,255,255,.9);border-co
         <div class="spotlight-dots"></div>
       </div>
     </div>
-    <div class="page" data-branch="secret" data-theme="calm" data-scene="calm" data-music="stop" data-cut="true" data-nature="waves-wind" data-calm-still="true" data-permanent="true">
+    <div class="page" data-branch="secret" data-theme="calm" data-scene="calm" data-music="stop" data-nature="waves-wind" data-calm-still="true" data-fade-nature="true" data-permanent="true">
       <div class="page-content">
         <p>Valorizei muito o tempo que estive contigo,<br>És única e genuinamente adoro tudo aquilo que és.<br>Obrigado pelo teu tempo,<br>Deve ter sido demasiado extenso.</p>
         <p style="margin-top:16px;font-weight:600;">Sê feliz.</p>
@@ -393,44 +392,37 @@ body.scene-calm .nav-btn-primary:hover{background:rgba(255,255,255,.9);border-co
 
 <script>
 const AUDIO_FILES = {
-  'main': '',
-  'about-me': 'lovely-lonely-cat.mp3',
-  'about-you': 'a-world-at-peace.mp3',
-  'why-no-contact': 'whisper-a-secret-to-me.mp3',
-  'moonlight': 'moonlight-sonata.mp3',
-  'daylight': 'after-moonlight.mp3'
+  'main': ['beginning-song.mp3', 'birthday.mp3'],
+  'about-me': ['fushinocarte.mp3', 'Fushinocarte.mp3', 'fushinocarte.m4a'],
+  'about-you': ['a-world-at-peace.mp3', 'A World at Peace.mp3'],
+  'why-no-contact': ['whisper-a-secret-to-me.mp3', 'Whisper a Secret to Me (Instrumental Version).mp3'],
+  'moonlight': ['moonlight-sonata.mp3', 'Moonlight Sonata (1st Movement).mp3'],
+  'daylight': ['after-moonlight.mp3']
 };
 const MP3_NICE_VOL = 0.20;
 const failedFiles = {};
 
-/* Smart Preloader for Bimby Photo */
+/* Resilient Bimby Image Fallback Chain */
 (function(){
   const img = document.getElementById('bimby-img');
   const fallback = document.getElementById('bimby-fallback');
   if (!img) return;
-  const candidates = [
-    'bimby.jpg', './bimby.jpg', 'Bimby.jpg', 'bimby.JPG',
-    'bimby.jpeg', 'bimby.png', 'Bimby.png', 'bimby.PNG',
-    'bimby.jpg.png', 'bimby.webp', 'images/bimby.jpg', 'images/bimby.png'
+  const alts = [
+    'bimby.jpg?v=2',
+    'https://raw.githubusercontent.com/MysticKohaku/For-Dani/main/bimby.jpg',
+    'IMG_20261209_100457.jpg',
+    'https://raw.githubusercontent.com/MysticKohaku/For-Dani/main/IMG_20261209_100457.jpg',
+    'bimby.png', 'Bimby.jpg', 'bimby.jpeg'
   ];
   let idx = 0;
-  function tryNext() {
-    if (idx >= candidates.length) {
+  img.onerror = () => {
+    if (idx < alts.length) {
+      img.src = alts[idx++];
+    } else {
       img.style.display = 'none';
       if (fallback) fallback.style.display = 'block';
-      return;
     }
-    const probe = new Image();
-    const candidate = candidates[idx++];
-    probe.onload = () => {
-      img.src = candidate;
-      img.style.display = 'block';
-      if (fallback) fallback.style.display = 'none';
-    };
-    probe.onerror = tryNext;
-    probe.src = candidate;
-  }
-  tryNext();
+  };
 })();
 
 const entranceMessages = [
@@ -467,11 +459,11 @@ const entranceMessages = [
   }
 })();
 
-/* DUAL-DECK AUDIO CROSSFADER + WEB AUDIO ENGINE */
+/* DUAL-DECK AUDIO CROSSFADER + NORMALIZED WAVES & WIND */
 const isHttp = location.protocol.startsWith('http');
 let audioCtx=null, masterGain=null, duckGain=null, seqFadeGain=null, pianoFilter=null, synthGain=null, mp3BusGain=null;
 let waveGain=null, waveFilter=null, windGain=null, windFilter=null;
-let natureTargetWave=0, natureTargetWind=0, activeTrack=null, stepTimer=null;
+let natureTargetWave=0, natureTargetWind=0, natureFadeScale=1, activeTrack=null, stepTimer=null, synthStartTimer=null;
 let isMuted=false, isDucked=false, musicFadeVol=1, tempoMult=1;
 let targetWaveSpeed=1, currentWaveSpeed=1, targetWindSpeed=1, currentWindSpeed=1;
 let waveAudioPhase=0, windAudioPhase=0, lastAudioTick=performance.now();
@@ -489,7 +481,9 @@ function createNoiseBuffer(ctx) {
   for (let i=0;i<len;i++){
     const w=Math.random()*2-1;
     b0=.99886*b0+w*.0555179; b1=.99332*b1+w*.0750759; b2=.969*b2+w*.153852; b3=.8665*b3+w*.3104856;
-    b4=.55*b4+w*.5329522; b5=-.7616*b5-w*.016898; d[i]=(b0+b1+b2+b3+b4+b5+b6+w*.5362)*.04; b6=w*.115926;
+    b4=.55*b4+w*.5329522; b5=-.7616*b5-w*.016898;
+    // Normalized cleanly (6x louder than before so filtered ocean & wind are clearly audible)
+    d[i]=(b0+b1+b2+b3+b4+b5+b6+w*.5362)*.24; b6=w*.115926;
   }
   return buf;
 }
@@ -527,7 +521,6 @@ function initAudioGraph() {
     seqFadeGain.connect(masterGain);
     masterGain.connect(audioCtx.destination);
 
-    // Connect MP3 decks through GainNodes on HTTP/HTTPS (allows smooth fades even on iOS!)
     if (isHttp) {
       decks.forEach(d => {
         try {
@@ -536,20 +529,18 @@ function initAudioGraph() {
           d.gain.gain.value = 0;
           d.srcNode.connect(d.gain);
           d.gain.connect(mp3BusGain);
-        } catch (e) {
-          d.gain = null;
-        }
+        } catch (e) { d.gain = null; }
       });
     }
 
     const buf = createNoiseBuffer(audioCtx);
     const wSrc=audioCtx.createBufferSource(); wSrc.buffer=buf; wSrc.loop=true;
-    waveFilter=audioCtx.createBiquadFilter(); waveFilter.type='lowpass'; waveFilter.frequency.value=320; waveFilter.Q.value=1.2;
+    waveFilter=audioCtx.createBiquadFilter(); waveFilter.type='lowpass'; waveFilter.frequency.value=340; waveFilter.Q.value=.85;
     waveGain=audioCtx.createGain(); waveGain.gain.value=.0001;
     wSrc.connect(waveFilter); waveFilter.connect(waveGain); waveGain.connect(masterGain); wSrc.start();
 
     const bSrc=audioCtx.createBufferSource(); bSrc.buffer=buf; bSrc.loop=true;
-    windFilter=audioCtx.createBiquadFilter(); windFilter.type='bandpass'; windFilter.frequency.value=460; windFilter.Q.value=2.4;
+    windFilter=audioCtx.createBiquadFilter(); windFilter.type='bandpass'; windFilter.frequency.value=480; windFilter.Q.value=1.6;
     windGain=audioCtx.createGain(); windGain.gain.value=.0001;
     bSrc.connect(windFilter); windFilter.connect(windGain); windGain.connect(masterGain); bSrc.start();
 
@@ -565,10 +556,10 @@ function initAudioGraph() {
       windAudioPhase += dt * currentWindSpeed * 0.55;
       const now = audioCtx.currentTime;
       const ws = (Math.sin(waveAudioPhase) + 1) * 0.5, bs = (Math.sin(windAudioPhase + 1.8) + 1) * 0.5;
-      waveFilter.frequency.setTargetAtTime(180 + (260 + 240 * currentWaveSpeed) * ws, now, .18);
-      waveGain.gain.setTargetAtTime(Math.max(.0001, natureTargetWave * (.45 + .55 * ws)), now, .25);
-      windFilter.frequency.setTargetAtTime(260 + (160 + 240 * currentWindSpeed) * bs, now, .22);
-      windGain.gain.setTargetAtTime(Math.max(.0001, natureTargetWind * (.4 + .6 * bs)), now, .35);
+      waveFilter.frequency.setTargetAtTime(220 + (420 + 260 * currentWaveSpeed) * ws, now, .18);
+      waveGain.gain.setTargetAtTime(Math.max(.0001, natureTargetWave * natureFadeScale * (.42 + .58 * ws)), now, .25);
+      windFilter.frequency.setTargetAtTime(280 + (260 + 240 * currentWindSpeed) * bs, now, .22);
+      windGain.gain.setTargetAtTime(Math.max(.0001, natureTargetWind * natureFadeScale * (.38 + .62 * bs)), now, .35);
     }, 90);
   } catch (e) {}
 }
@@ -604,20 +595,20 @@ function fadeDeck(d, targetRatio, ms, pauseAfter = false) {
     d.pauseTimer = setTimeout(() => {
       try { d.el.pause(); if (d.el.src && d.el.readyState > 0) d.el.currentTime = 0; } catch (e) {}
       d.track = null;
-    }, ms + 60);
+    }, ms + 80);
   }
 }
 
 function setNatureSounds(mode) {
-  if (mode==='waves-soft') { natureTargetWave=.14; natureTargetWind=0; }
-  else if (mode==='waves-wind') { natureTargetWave=.26; natureTargetWind=.16; }
+  if (mode==='waves-soft') { natureTargetWave=.18; natureTargetWind=0; }
+  else if (mode==='waves-wind') { natureTargetWave=.36; natureTargetWind=.24; }
   else { natureTargetWave=0; natureTargetWind=0; }
 }
 
 function setMusicFade(vol) {
   musicFadeVol = Math.max(0, Math.min(1, vol));
   try {
-    if (audioCtx && seqFadeGain) seqFadeGain.gain.setTargetAtTime(musicFadeVol, audioCtx.currentTime, 0.75);
+    if (audioCtx && seqFadeGain) seqFadeGain.gain.setTargetAtTime(musicFadeVol, audioCtx.currentTime, 0.9);
     decks.forEach((d, i) => {
       if (!d.gain && i === activeDeckIdx && d.track) {
         d.vol = getFileElemVol(); d.el.volume = d.vol;
@@ -626,7 +617,7 @@ function setMusicFade(vol) {
   } catch (e) {}
 }
 
-function playPianoNote(freq, when, dur, vel=.08) {
+function playPianoNote(freq, when, dur, vel=.13) {
   if (!audioCtx || !pianoFilter) return;
   try {
     const o1=audioCtx.createOscillator(), o2=audioCtx.createOscillator(), o3=audioCtx.createOscillator();
@@ -648,23 +639,23 @@ function setMusicDuck(duck) {
   try {
     if (audioCtx && duckGain && pianoFilter) {
       const now=audioCtx.currentTime;
-      duckGain.gain.setTargetAtTime(duck?.22:1, now, .65);
-      pianoFilter.frequency.setTargetAtTime(duck?740:2800, now, .65);
+      duckGain.gain.setTargetAtTime(duck?.22:1, now, .75);
+      pianoFilter.frequency.setTargetAtTime(duck?740:2800, now, .75);
     }
     decks.forEach((d, i) => {
-      if (!d.gain && i === activeDeckIdx && d.track) {
-        fadeDeck(d, 1, 650, false);
-      }
+      if (!d.gain && i === activeDeckIdx && d.track) fadeDeck(d, 1, 750, false);
     });
   } catch (e) {}
 }
 
 function stopSynthOnly() {
+  if (synthStartTimer) { clearTimeout(synthStartTimer); synthStartTimer=null; }
   if (stepTimer) { clearTimeout(stepTimer); stepTimer=null; }
 }
 
 function stopAllMusic(immediate = false) {
   activeTrack = null;
+  if (synthStartTimer) { clearTimeout(synthStartTimer); synthStartTimer=null; }
   if (immediate) {
     stopSynthOnly();
     decks.forEach(d => {
@@ -678,59 +669,56 @@ function stopAllMusic(immediate = false) {
       try { d.el.pause(); if (d.el.src && d.el.readyState > 0) d.el.currentTime = 0; } catch (e) {}
     });
   } else {
-    // Graceful fade out
+    // Longer 3.6s fadeout
     if (audioCtx && synthGain) {
-      synthGain.gain.setTargetAtTime(0, audioCtx.currentTime, 0.35);
-      setTimeout(stopSynthOnly, 1200);
+      synthGain.gain.setTargetAtTime(0, audioCtx.currentTime, 0.9);
+      setTimeout(stopSynthOnly, 3600);
     } else {
       stopSynthOnly();
     }
     decks.forEach(d => {
-      if (d.track) fadeDeck(d, 0, 1200, true);
+      if (d.track) fadeDeck(d, 0, 3600, true);
     });
   }
 }
 
+/* Fallback Piano Arrangements */
 const TRACKS = {
-  'main': { interval:540, steps:[
-    {b:[130.81,196],m:329.63,d:2.4,v:.07},{m:392,d:1.8,v:.06},{m:523.25,d:2.6,v:.08},{m:493.88,d:2,v:.065},
-    {b:[110,164.81],m:440,d:2.5,v:.075},{m:392,d:1.8,v:.065},{m:329.63,d:2.4,v:.07},{m:293.66,d:2,v:.055},
-    {b:[87.31,174.61],m:349.23,d:2.4,v:.07},{m:329.63,d:1.8,v:.065},{m:293.66,d:2.2,v:.065},{m:261.63,d:2,v:.06},
-    {b:[98,196],m:293.66,d:2.6,v:.07},{m:329.63,d:2,v:.065},{m:293.66,d:2.6,v:.06},{}
+  'main': { interval:520, steps:[
+    {b:[130.81,196],m:329.63,d:2.4,v:.12},{m:392,d:1.8,v:.11},{m:523.25,d:2.6,v:.14},{m:493.88,d:2,v:.12},
+    {b:[110,164.81],m:440,d:2.5,v:.13},{m:392,d:1.8,v:.11},{m:329.63,d:2.4,v:.12},{m:293.66,d:2,v:.10},
+    {b:[87.31,174.61],m:349.23,d:2.4,v:.12},{m:329.63,d:1.8,v:.11},{m:293.66,d:2.2,v:.11},{m:261.63,d:2,v:.10},
+    {b:[98,196],m:293.66,d:2.6,v:.12},{m:329.63,d:2,v:.11},{m:293.66,d:2.6,v:.11},{}
   ]},
   'about-me': { interval:520, steps:[
-    {b:[87.31,174.61],m:440,d:2.4,v:.07},{m:392,d:1.8,v:.06},{m:329.63,d:2.2,v:.065},{m:261.63,d:1.8,v:.055},
-    {b:[82.41,164.81],m:392,d:2.4,v:.07},{m:349.23,d:1.8,v:.06},{m:329.63,d:2.2,v:.065},{m:293.66,d:1.8,v:.05},
-    {b:[73.42,146.83],m:349.23,d:2.4,v:.07},{m:329.63,d:1.8,v:.06},{m:293.66,d:2.2,v:.065},{m:261.63,d:2,v:.055},
-    {b:[65.41,130.81],m:329.63,d:2.8,v:.07},{m:293.66,d:2.2,v:.06},{m:261.63,d:2.6,v:.055},{}
+    {b:[87.31,174.61],m:440,d:2.4,v:.12},{m:392,d:1.8,v:.10},{m:329.63,d:2.2,v:.11},{m:261.63,d:1.8,v:.10},
+    {b:[82.41,164.81],m:392,d:2.4,v:.12},{m:349.23,d:1.8,v:.10},{m:329.63,d:2.2,v:.11},{m:293.66,d:1.8,v:.09},
+    {b:[73.42,146.83],m:349.23,d:2.4,v:.12},{m:329.63,d:1.8,v:.10},{m:293.66,d:2.2,v:.11},{m:261.63,d:2,v:.10},
+    {b:[65.41,130.81],m:329.63,d:2.8,v:.12},{m:293.66,d:2.2,v:.10},{m:261.63,d:2.6,v:.10},{}
   ]},
   'about-you': { interval:500, steps:[
-    {b:[69.3,138.59],m:349.23,d:2.6,v:.07},{m:277.18,d:2,v:.055},{m:311.13,d:2.2,v:.065},{m:261.63,d:2,v:.06},
-    {b:[61.74,123.47],m:277.18,d:2.6,v:.07},{m:233.08,d:2,v:.055},{m:261.63,d:2.4,v:.06},{m:207.65,d:2,v:.05},
-    {b:[58.27,116.54],m:233.08,d:2.6,v:.065},{m:261.63,d:2,v:.055},{m:277.18,d:2.4,v:.065},{m:349.23,d:2.4,v:.06}
+    {b:[69.3,138.59],m:349.23,d:2.6,v:.12},{m:277.18,d:2,v:.10},{m:311.13,d:2.2,v:.11},{m:261.63,d:2,v:.10},
+    {b:[61.74,123.47],m:277.18,d:2.6,v:.12},{m:233.08,d:2,v:.10},{m:261.63,d:2.4,v:.11},{m:207.65,d:2,v:.09},
+    {b:[58.27,116.54],m:233.08,d:2.6,v:.11},{m:261.63,d:2,v:.10},{m:277.18,d:2.4,v:.11},{m:349.23,d:2.4,v:.11}
   ]},
   'why-no-contact': { interval:560, steps:[
-    {b:[73.42,146.83],m:587.33,d:2.2,v:.06},{m:739.99,d:1.8,v:.055},{m:880,d:2.4,v:.06},{m:659.25,d:2,v:.05},
-    {b:[61.74,123.47],m:493.88,d:2.6,v:.065},{m:587.33,d:2,v:.055},{m:554.37,d:2.4,v:.06},{m:440,d:2.2,v:.05},
-    {b:[55,110],m:440,d:2.6,v:.06},{m:554.37,d:2,v:.055},{b:[49,98],m:493.88,d:3,v:.06},{}
+    {b:[73.42,146.83],m:587.33,d:2.2,v:.10},{m:739.99,d:1.8,v:.09},{m:880,d:2.4,v:.10},{m:659.25,d:2,v:.09},
+    {b:[61.74,123.47],m:493.88,d:2.6,v:.11},{m:587.33,d:2,v:.09},{m:554.37,d:2.4,v:.10},{m:440,d:2.2,v:.09},
+    {b:[55,110],m:440,d:2.6,v:.10},{m:554.37,d:2,v:.09},{b:[49,98],m:493.88,d:3,v:.10},{}
   ]}
 };
 
 const DAYLIGHT_STEPS = [
-  {dt:260, n:[[65.41,4.2,.075],[130.81,3.8,.05],[783.99,1.8,.055]]},{dt:260, n:[[1046.5,2.2,.06]]},{dt:280, n:[[1174.66,2.2,.06]]},
-  {dt:1350, n:[[1318.51,3,.075]]},{dt:950, n:[[1174.66,2,.055]]},{dt:1100, n:[[1046.5,2.2,.05]]},
-  {dt:260, n:[[98,4.2,.075],[196,3.8,.05],[783.99,1.8,.055]]},{dt:260, n:[[987.77,2.2,.06]]},{dt:280, n:[[1174.66,2.2,.06]]},
-  {dt:1350, n:[[1318.51,3,.075]]},{dt:950, n:[[1174.66,2,.055]]},{dt:1100, n:[[987.77,2.2,.05]]},
-  {dt:260, n:[[55,4.2,.075],[110,3.8,.05],[659.25,1.8,.055]]},{dt:260, n:[[880,2.2,.06]]},{dt:280, n:[[987.77,2.2,.06]]},
-  {dt:1350, n:[[1046.5,3,.075]]},{dt:950, n:[[987.77,2,.055]]},{dt:1100, n:[[880,2.2,.05]]},
-  {dt:260, n:[[87.31,4.2,.075],[174.61,3.8,.05],[698.46,1.8,.055]]},{dt:260, n:[[880,2.2,.06]]},{dt:280, n:[[1046.5,2.2,.06]]},
-  {dt:1350, n:[[1318.51,3,.075]]},{dt:950, n:[[1174.66,2,.055]]},{dt:1150, n:[[1046.5,2.4,.055]]},
-  {dt:180, n:[[130.81,3.4,.07],[196,2.8,.05]]},{dt:170, n:[[261.63,2.4,.055]]},{dt:170, n:[[329.63,2.4,.055]]},{dt:170, n:[[392,2.4,.06]]},
-  {dt:180, n:[[523.25,2.6,.065]]},{dt:180, n:[[659.25,2.8,.065]]},{dt:190, n:[[783.99,3,.07]]},{dt:220, n:[[1046.5,3.4,.075]]},{dt:1600, n:[[1318.51,3.8,.08]]},
-  {dt:460, n:[[130.81,3,.07],[659.25,2.4,.075]]},{dt:460, n:[[196,2,.045]]},{dt:460, n:[[261.63,2,.05],[587.33,1.8,.065]]},{dt:460, n:[[329.63,2,.05],[523.25,2,.065]]},{dt:460, n:[[392,2,.05],[587.33,1.8,.065]]},{dt:700, n:[[659.25,2.4,.07]]},
-  {dt:460, n:[[98,3,.07],[587.33,2.4,.075]]},{dt:460, n:[[146.83,2,.045]]},{dt:460, n:[[196,2,.05],[659.25,1.8,.065]]},{dt:460, n:[[246.94,2,.05],[587.33,2,.065]]},{dt:460, n:[[293.66,2,.05],[493.88,2.2,.065]]},{dt:700, n:[[392,2.4,.06]]},
-  {dt:460, n:[[110,3,.07],[523.25,2.4,.075]]},{dt:460, n:[[164.81,2,.045]]},{dt:460, n:[[220,2,.05],[587.33,1.8,.065]]},{dt:460, n:[[261.63,2,.05],[659.25,2.2,.07]]},{dt:460, n:[[329.63,2,.05],[523.25,2,.065]]},{dt:700, n:[[440,2.4,.06]]},
-  {dt:460, n:[[87.31,3,.07],[440,2.4,.07]]},{dt:460, n:[[130.81,2,.045]]},{dt:460, n:[[174.61,2,.05],[523.25,1.8,.065]]},{dt:460, n:[[220,2,.05],[587.33,2,.065]]},{dt:460, n:[[261.63,2.2,.05],[523.25,2.2,.065]]},{dt:850, n:[[440,2.6,.06]]}
+  {dt:260, n:[[65.41,4.2,.11],[130.81,3.8,.08],[783.99,1.8,.09]]},{dt:260, n:[[1046.5,2.2,.10]]},{dt:280, n:[[1174.66,2.2,.10]]},
+  {dt:1350, n:[[1318.51,3,.12]]},{dt:950, n:[[1174.66,2,.09]]},{dt:1100, n:[[1046.5,2.2,.08]]},
+  {dt:260, n:[[98,4.2,.11],[196,3.8,.08],[783.99,1.8,.09]]},{dt:260, n:[[987.77,2.2,.10]]},{dt:280, n:[[1174.66,2.2,.10]]},
+  {dt:1350, n:[[1318.51,3,.12]]},{dt:950, n:[[1174.66,2,.09]]},{dt:1100, n:[[987.77,2.2,.08]]},
+  {dt:260, n:[[55,4.2,.11],[110,3.8,.08],[659.25,1.8,.09]]},{dt:260, n:[[880,2.2,.10]]},{dt:280, n:[[987.77,2.2,.10]]},
+  {dt:1350, n:[[1046.5,3,.12]]},{dt:950, n:[[987.77,2,.09]]},{dt:1100, n:[[880,2.2,.08]]},
+  {dt:260, n:[[87.31,4.2,.11],[174.61,3.8,.08],[698.46,1.8,.09]]},{dt:260, n:[[880,2.2,.10]]},{dt:280, n:[[1046.5,2.2,.10]]},
+  {dt:1350, n:[[1318.51,3,.12]]},{dt:950, n:[[1174.66,2,.09]]},{dt:1150, n:[[1046.5,2.4,.09]]},
+  {dt:180, n:[[130.81,3.4,.11],[196,2.8,.08]]},{dt:170, n:[[261.63,2.4,.09]]},{dt:170, n:[[329.63,2.4,.09]]},{dt:170, n:[[392,2.4,.10]]},
+  {dt:180, n:[[523.25,2.6,.10]]},{dt:180, n:[[659.25,2.8,.10]]},{dt:190, n:[[783.99,3,.11]]},{dt:220, n:[[1046.5,3.4,.12]]},{dt:1600, n:[[1318.51,3.8,.12]]}
 ];
 
 const MOONLIGHT_BARS = [
@@ -751,17 +739,17 @@ function startSynthTrack(name) {
   const now = audioCtx.currentTime;
   synthGain.gain.cancelScheduledValues(now);
   synthGain.gain.setValueAtTime(0, now);
-  synthGain.gain.linearRampToValueAtTime(1, now + 1.4);
+  synthGain.gain.linearRampToValueAtTime(1, now + 2.0);
 
   if (name==='moonlight') {
     let step=0; const total=MOONLIGHT_BARS.length*12;
     const schedule=()=>{
       if (!audioCtx || activeTrack!=='moonlight') return;
       const t=audioCtx.currentTime, s=step%total, bar=MOONLIGHT_BARS[Math.floor(s/12)], pos=s%12;
-      playPianoNote(bar.t[Math.floor(pos/3)][pos%3], t+(Math.random()-.5)*.012, 1.45, .045);
-      if (pos===0) { playPianoNote(bar.b[0],t,3.8,.075); playPianoNote(bar.b[1],t,3.4,.055); }
-      if (pos===6 && bar.bm) { playPianoNote(bar.bm[0],t,3.2,.07); playPianoNote(bar.bm[1],t,2.8,.05); }
-      if (bar.m[pos]) playPianoNote(bar.m[pos].f, t, bar.m[pos].d, .085);
+      playPianoNote(bar.t[Math.floor(pos/3)][pos%3], t+(Math.random()-.5)*.012, 1.45, .07);
+      if (pos===0) { playPianoNote(bar.b[0],t,3.8,.12); playPianoNote(bar.b[1],t,3.4,.09); }
+      if (pos===6 && bar.bm) { playPianoNote(bar.bm[0],t,3.2,.11); playPianoNote(bar.bm[1],t,2.8,.08); }
+      if (bar.m[pos]) playPianoNote(bar.m[pos].f, t, bar.m[pos].d, .14);
       step++; stepTimer=setTimeout(schedule, 385 * tempoMult);
     };
     schedule(); return;
@@ -781,23 +769,53 @@ function startSynthTrack(name) {
   const schedule=()=>{
     if (!audioCtx || activeTrack!==name) return;
     const t=audioCtx.currentTime, item=def.steps[idx%def.steps.length];
-    if (item.b) { playPianoNote(item.b[0],t,3,.055); playPianoNote(item.b[1],t,2.6,.04); }
-    if (item.m) playPianoNote(item.m, t+.01, item.d||1.8, item.v||.07);
+    if (item.b) { playPianoNote(item.b[0],t,3,.09); playPianoNote(item.b[1],t,2.6,.07); }
+    if (item.m) playPianoNote(item.m, t+.01, item.d||1.8, item.v||.11);
     idx++; stepTimer=setTimeout(schedule, def.interval * tempoMult);
   };
   schedule();
+}
+
+function tryPlayCandidateList(d, name, list, cIdx) {
+  if (activeTrack !== name) return;
+  if (cIdx >= list.length) {
+    failedFiles[name] = true;
+    d.track = null;
+    startSynthTrack(name);
+    return;
+  }
+  const file = list[cIdx];
+  d.track = name;
+  d.vol = 0;
+  if (d.gain && audioCtx) {
+    d.gain.gain.cancelScheduledValues(audioCtx.currentTime);
+    d.gain.gain.setValueAtTime(0, audioCtx.currentTime);
+  } else {
+    d.el.volume = 0;
+  }
+  d.el.src = file;
+  d.el.onerror = () => {
+    if (activeTrack === name) tryPlayCandidateList(d, name, list, cIdx + 1);
+  };
+  d.el.play().then(() => {
+    if (activeTrack === name) fadeDeck(d, 1, 2400, false);
+  }).catch(() => {
+    if (activeTrack === name) tryPlayCandidateList(d, name, list, cIdx + 1);
+  });
 }
 
 function playMusicTrack(name) {
   if (!name || activeTrack===name) return;
   initAudioGraph();
 
-  // Smoothly fade out whichever track/deck is currently playing
+  // Long smooth 2.6s fade-out of previous music
   const prevDeck = decks[activeDeckIdx];
-  if (prevDeck.track) fadeDeck(prevDeck, 0, 1250, true);
+  const hadPrev = Boolean(prevDeck.track || stepTimer);
+  if (prevDeck.track) fadeDeck(prevDeck, 0, 2600, true);
   if (stepTimer) {
-    if (audioCtx && synthGain) synthGain.gain.setTargetAtTime(0, audioCtx.currentTime, 0.35);
-    setTimeout(stopSynthOnly, 950);
+    if (audioCtx && synthGain) synthGain.gain.setTargetAtTime(0, audioCtx.currentTime, 0.7);
+    if (synthStartTimer) clearTimeout(synthStartTimer);
+    setTimeout(()=>{ if (!activeTrack || activeTrack===name) stopSynthOnly(); }, 1800);
   }
 
   activeTrack = name;
@@ -805,44 +823,29 @@ function playMusicTrack(name) {
   setMusicFade(1);
   soundToggleBtn.classList.add('is-visible');
 
-  const file = AUDIO_FILES[name];
-  if (file && !failedFiles[name]) {
+  const list = AUDIO_FILES[name] || [];
+  if (list.length > 0 && !failedFiles[name]) {
     activeDeckIdx = 1 - activeDeckIdx;
     const d = decks[activeDeckIdx];
     if (d.pauseTimer) { clearTimeout(d.pauseTimer); d.pauseTimer = null; }
     if (d.volTimer) { clearInterval(d.volTimer); d.volTimer = null; }
-    d.track = name;
-    d.vol = 0;
-    if (d.gain && audioCtx) {
-      d.gain.gain.cancelScheduledValues(audioCtx.currentTime);
-      d.gain.gain.setValueAtTime(0, audioCtx.currentTime);
-    } else {
-      d.el.volume = 0;
-    }
-    d.el.src = file;
-    d.el.onerror = () => {
-      failedFiles[name] = true;
-      d.track = null;
-      if (activeTrack===name) startSynthTrack(name);
-    };
-    d.el.play().then(() => {
-      if (activeTrack === name) fadeDeck(d, 1, 1500, false);
-    }).catch(() => {
-      failedFiles[name] = true;
-      d.track = null;
-      if (activeTrack===name) startSynthTrack(name);
-    });
+    setTimeout(() => {
+      if (activeTrack === name) tryPlayCandidateList(d, name, list, 0);
+    }, hadPrev ? 750 : 0);
     return;
   }
 
-  setTimeout(() => { if (activeTrack===name) startSynthTrack(name); }, prevDeck.track ? 400 : 0);
+  if (synthStartTimer) clearTimeout(synthStartTimer);
+  synthStartTimer = setTimeout(() => {
+    if (activeTrack===name) startSynthTrack(name);
+  }, hadPrev ? 900 : 0);
 }
 
 soundToggleBtn.addEventListener('click', () => {
   isMuted=!isMuted; soundToggleBtn.textContent=isMuted?'♪ Sem som':'♪ Som';
   try {
-    if (audioCtx && masterGain) masterGain.gain.setTargetAtTime(isMuted?0:1, audioCtx.currentTime, .08);
-    decks.forEach((d,i)=>{ if (!d.gain && i===activeDeckIdx && d.track) fadeDeck(d, 1, 180, false); });
+    if (audioCtx && masterGain) masterGain.gain.setTargetAtTime(isMuted?0:1, audioCtx.currentTime, .12);
+    decks.forEach((d,i)=>{ if (!d.gain && i===activeDeckIdx && d.track) fadeDeck(d, 1, 200, false); });
   } catch (e) {}
 });
 
@@ -1021,8 +1024,12 @@ const btnSecret=document.getElementById('btn-secret'), secretProgress=document.g
 
 let currentView='normal', currentIndex=0, isOpen=false, isTransitioning=false, discoveredWhy=false;
 const explored={'about-you':false,'about-me':false,'why-no-contact':false};
-let activeTimers=[];
-function clearSlideTimers(){activeTimers.forEach(t=>clearTimeout(t));activeTimers=[];}
+let activeTimers=[], natureFadeInterval=null;
+
+function clearSlideTimers(){
+  activeTimers.forEach(t=>clearTimeout(t)); activeTimers=[];
+  if (natureFadeInterval){clearInterval(natureFadeInterval); natureFadeInterval=null;}
+}
 function getActiveElement(){return currentView==='choices'?choicesView:(currentView==='ending'?endingView:branches[currentView][currentIndex]);}
 
 function updateChoicesUI() {
@@ -1061,8 +1068,8 @@ function runSpotlightSequence(el) {
         targetWaveSpeed = Math.max(0.08, 1 - 0.90 * Math.pow(progress, 0.85));
         targetWindSpeed = Math.max(0.10, 1 - 0.86 * Math.pow(progress, 0.85));
         tempoMult = 1 + 0.55 * progress;
-        setMusicFade(Math.max(0, 1 - Math.pow(progress, 0.88)));
-        if (isLast) activeTimers.push(setTimeout(() => stopAllMusic(true), 1800));
+        setMusicFade(Math.max(0, 1 - Math.pow(progress, 0.85)));
+        if (isLast) activeTimers.push(setTimeout(() => stopAllMusic(false), 1200));
       }
     },startAt));
 
@@ -1079,6 +1086,8 @@ function runSpotlightSequence(el) {
 
 function applySlideEffects(el) {
   clearSlideTimers();
+  natureFadeScale = 1;
+
   document.body.classList.remove('theme-deep','theme-dim','theme-hush','theme-blackout','scene-moon','scene-calm');
   const theme=el.getAttribute('data-theme');
   if (theme==='deep') document.body.classList.add('theme-deep');
@@ -1100,6 +1109,24 @@ function applySlideEffects(el) {
 
   setMusicDuck(el.hasAttribute('data-duck'));
   setNatureSounds(el.getAttribute('data-nature')||'');
+
+  // Last slide: linger peacefully with wind + waves, then slowly fade them away into silence
+  if (el.hasAttribute('data-fade-nature')) {
+    activeTimers.push(setTimeout(() => {
+      const startScale = natureFadeScale;
+      const totalMs = 14000;
+      const steps = 140;
+      let s = 0;
+      natureFadeInterval = setInterval(() => {
+        s++;
+        natureFadeScale = Math.max(0, startScale * (1 - s / steps));
+        if (s >= steps) {
+          clearInterval(natureFadeInterval); natureFadeInterval = null;
+          setNatureSounds('');
+        }
+      }, totalMs / steps);
+    }, 10000));
+  }
 
   el.classList.remove('is-waiting','is-revealed');
   const delayMs=parseInt(el.getAttribute('data-delay'),10);
