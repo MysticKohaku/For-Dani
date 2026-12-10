@@ -131,7 +131,13 @@ body.scene-calm .nav-btn-primary:hover{background:rgba(255,255,255,.9);border-co
 .s-dot.is-now{opacity:.9;transform:scale(1.4);}
 
 .dreamy-text .page-content p{animation:dreamyDrift 7.5s ease-in-out infinite,focusReveal 2.6s ease forwards;}
+.dreamy-text.is-waiting .page-content p{opacity:0;animation:none;}
+.dreamy-text.is-slow-reveal.is-revealed .page-content{animation:none;opacity:1;transform:none;}
+.dreamy-text.is-slow-reveal.is-revealed .page-content p{
+  animation:dreamyDrift 7.5s ease-in-out 4.2s infinite,slowMoonReveal 4.2s cubic-bezier(.22,1,.36,1) forwards;
+}
 @keyframes focusReveal{0%{opacity:0;filter:blur(9px);}100%{opacity:1;filter:blur(.2px);}}
+@keyframes slowMoonReveal{0%{opacity:0;filter:blur(12px);transform:translateY(10px);}100%{opacity:1;filter:blur(.2px);transform:translateY(0);}}
 @keyframes dreamyDrift{0%,100%{transform:translate(0,0);filter:blur(.2px);}35%{transform:translate(4px,-4px);filter:blur(.9px);}70%{transform:translate(-3px,3px);filter:blur(.3px);}}
 
 /* Bimby Polaroid Frame */
@@ -272,11 +278,15 @@ body.scene-calm .nav-btn-primary:hover{background:rgba(255,255,255,.9);border-co
     </div>
 
     <!-- ABOUT ME -->
-    <div class="page" data-branch="about-me" data-music="about-me"><span class="page-label">About me</span><div class="page-content"><p>Vou continuar no meu espaço sozinho por agora,<br>Sem pressa nem à procura de companhia.<br>Quando fizer sentido, há de aparecer alguém que queira estar comigo e me aprecie de verdade.</p></div></div>
+    <div class="page" data-branch="about-me" data-music="about-me"><span class="page-label">About me</span><div class="page-content"><p>Isto tudo que te estou a dizer,<br>É vindo de alguém que sabe tudo e não sabe nada,<br>Posso estar enganado em muita coisa,<br>Desgosto bastante de assumir,<br>Mas sou bom em ler pessoas.</p></div></div>
+    <div class="page" data-branch="about-me"><span class="page-label">About me</span><div class="page-content"><p>E esta mensagem, é apenas..<br>Um desabafo, perante contigo, pois não desejo estar presente.</p></div></div>
+    <div class="page" data-branch="about-me"><span class="page-label">About me</span><div class="page-content"><p>É apenas para teu conhecimento, palavras minhas que nunca puderam ser ditas, até agora.</p></div></div>
+    <div class="page" data-branch="about-me"><span class="page-label">About me</span><div class="page-content"><p>Espero que te alivie um pouco,<br>Espero que valha de alguma coisa,<br>Espero que dê cor ao teu dia.</p></div></div>
+    <div class="page" data-branch="about-me"><span class="page-label">About me</span><div class="page-content"><p>Valorizo muito aquilo que fizeste por mim,<br>Apoiaste me, tentaste entender-me,<br>Disseste coisas nunca antes ditas,</p></div></div>
+    <div class="page" data-branch="about-me"><span class="page-label">About me</span><div class="page-content"><p>Vou continuar no meu espaço sozinho por agora,<br>Sem pressa nem à procura de companhia.<br>Quando fizer sentido, há de aparecer alguém que queira estar comigo e me aprecie de verdade.</p></div></div>
     <div class="page" data-branch="about-me"><span class="page-label">About me</span><div class="page-content"><p>Não te culpo por <span class="special">nada</span>.</p></div></div>
     <div class="page" data-branch="about-me"><span class="page-label">About me</span><div class="page-content"><p>Gostei do tempo que estive contigo,<br>Mesmo pouco, deu para apreciar aquilo que és.<br>Mesmo tu não estando no teu melhor.</p></div></div>
     <div class="page" data-branch="about-me"><span class="page-label">About me</span><div class="page-content"><p>Também deu para perceber que talvez seja demasiado, o meu afeto é muito obsessivo,<br>E mesmo contendo, ainda sinto que assim o é.</p></div></div>
-    <div class="page" data-branch="about-me"><span class="page-label">About me</span><div class="page-content"><p>Disseste palavras que nunca ninguém me tinha dito,<br>Mexeu comigo de uma maneira boa e má.</p></div></div>
     <div class="page" data-branch="about-me"><span class="page-label">About me</span><div class="page-content"><p>Que era suficiente,<br>Que realmente gostavas de estar comigo,<br>Que me querias.</p></div></div>
     <div class="page" data-branch="about-me" data-theme="hush" data-scene="mist" data-duck="true" data-delay="1500"><div class="page-content"><p>You called me "<span class="special">yours</span>".</p></div></div>
     <div class="page" data-branch="about-me"><span class="page-label">About me</span><div class="page-content"><p>Mas honestamente,<br>Estou contente que estejas com ele outra vez,<br>Espero que seja mais fácil estar com ele do que comigo, mesmo não tendo feito nada de extraordinário.<br>Gosto de o ver mais feliz.</p></div></div>
@@ -295,11 +305,6 @@ body.scene-calm .nav-btn-primary:hover{background:rgba(255,255,255,.9);border-co
     <div class="page" data-branch="about-you"><span class="page-label">About you</span><div class="page-content"><p>Dizes que és má.<br>E és.<br>Mas sabes melhor que eu, que também te importas com coisas que não devias.</p></div></div>
     <div class="page" data-branch="about-you"><span class="page-label">About you</span><div class="page-content"><p>És bondosa,<br>Apoias aquilo que pensas que está certo.<br>Adoro isso em ti.</p></div></div>
     <div class="page" data-branch="about-you"><span class="page-label">About you</span><div class="page-content"><p>Não precisas de ser melhor daquilo que já és,<br>És <span class="special">suficiente</span>, exatamente como és.<br>Só espero que as outras pessoas consigam valorizar e perceber isso.</p></div></div>
-    <div class="page" data-branch="about-you"><span class="page-label">About you</span><div class="page-content"><p>Isto tudo que te estou a dizer,<br>É vindo de alguém que sabe tudo e não sabe nada,<br>Posso estar enganado em muita coisa,<br>Desgosto bastante de assumir,<br>Mas sou bom em ler pessoas.</p></div></div>
-    <div class="page" data-branch="about-you"><span class="page-label">About you</span><div class="page-content"><p>E esta mensagem, é apenas...<br>Um desabafo, perante contigo, pois não desejo estar presente.</p></div></div>
-    <div class="page" data-branch="about-you"><span class="page-label">About you</span><div class="page-content"><p>É apenas para teu conhecimento, palavras minhas que nunca puderam ser ditas, até agora.</p></div></div>
-    <div class="page" data-branch="about-you"><span class="page-label">About you</span><div class="page-content"><p>Espero que te alivie um pouco,<br>Espero que valha de alguma coisa,<br>Espero que dê cor ao teu dia.</p></div></div>
-    <div class="page" data-branch="about-you"><span class="page-label">About you</span><div class="page-content"><p>Valorizo muito aquilo que fizeste por mim,<br>Apoiaste me, tentaste entender-me,<br>Disseste coisas nunca antes ditas,</p></div></div>
     <div class="page" data-branch="about-you"><span class="page-label">About you</span><div class="page-content"><p>Sabes daquilo que gostas,<br>Adoro os teus gostos específicos,<br>Adoro como te vestes, porque és tu.<br>Não escondes como és.</p></div></div>
     <div class="page" data-branch="about-you"><span class="page-label">About you</span><div class="page-content"><p>Mas escondes os teus <span class="special">sentimentos</span>,<br>Não faças isso com ele,<br>Conta-lhe tudo.</p></div></div>
     <div class="page" data-branch="about-you"><span class="page-label">About you</span><div class="page-content"><p>Não penses demasiado naquilo que queres,<br>Vais acabar por esquecer aquilo que realmente gostas.<br>Do porquê de gostares delas,<br>Nunca desistas delas.<br>Porque elas fazem parte de ti.</p></div></div>
@@ -344,7 +349,10 @@ body.scene-calm .nav-btn-primary:hover{background:rgba(255,255,255,.9);border-co
     <div class="page" data-branch="secret" data-theme="blackout"><div class="page-content"><p>It seems I've got your attention.</p></div></div>
     <div class="page" data-branch="secret" data-theme="blackout"><div class="page-content"><p>Even if this part no longer belongs to you, the cycle continues.</p></div></div>
 
-    <div class="page dreamy-text" data-branch="secret" data-theme="moon" data-scene="moon" data-music="moonlight" data-nature="waves-soft"><div class="page-content"><p>A knight will never be the prince<br>When the prince arrives,<br>The knight will no longer be of use.</p></div></div>
+    <!-- First Moonlight Slide: 3.8s delay to absorb background, then 4.2s ultra-slow fade-in -->
+    <div class="page dreamy-text is-slow-reveal" data-branch="secret" data-theme="moon" data-scene="moon" data-music="moonlight" data-nature="waves-soft" data-delay="3800" data-btn-extra="2200">
+      <div class="page-content"><p>A knight will never be the prince<br>When the prince arrives,<br>The knight will no longer be of use.</p></div>
+    </div>
     <div class="page dreamy-text" data-branch="secret" data-theme="moon" data-scene="moon" data-nature="waves-soft"><div class="page-content"><p>No matter how much the knight saves,</p></div></div>
     <div class="page dreamy-text" data-branch="secret" data-theme="moon" data-scene="moon" data-nature="waves-soft"><div class="page-content"><p>No one will <span class="special">save</span> the knight.</p></div></div>
     <div class="page dreamy-text" data-branch="secret" data-theme="moon" data-scene="moon" data-nature="waves-soft"><div class="page-content"><p>Following morals and rules that merely apply to the knight.</p></div></div>
@@ -680,7 +688,6 @@ function stopAllMusic(immediate = false) {
   }
 }
 
-/* Fallback Piano Arrangements */
 const TRACKS = {
   'main': { interval:520, steps:[
     {b:[130.81,196],m:329.63,d:2.4,v:.12},{m:392,d:1.8,v:.11},{m:523.25,d:2.6,v:.14},{m:493.88,d:2,v:.12},
@@ -1126,13 +1133,18 @@ function applySlideEffects(el) {
 
   el.classList.remove('is-waiting','is-revealed');
   const delayMs=parseInt(el.getAttribute('data-delay'),10);
+  const btnExtra=parseInt(el.getAttribute('data-btn-extra'),10)||0;
   if (!isNaN(delayMs) && delayMs>0) {
     el.classList.add('is-waiting'); nextBtn.classList.add('hidden'); returnChoicesBtn.classList.add('hidden');
     activeTimers.push(setTimeout(()=>{
       el.classList.remove('is-waiting'); el.classList.add('is-revealed');
-      const list=branches[currentView], isLast=list && currentIndex===list.length-1;
-      if (isLast && currentView==='about-me') returnChoicesBtn.classList.remove('hidden');
-      else if (!el.hasAttribute('data-permanent')) nextBtn.classList.remove('hidden');
+      const showBtn = () => {
+        const list=branches[currentView], isLast=list && currentIndex===list.length-1;
+        if (isLast && currentView==='about-me') returnChoicesBtn.classList.remove('hidden');
+        else if (!el.hasAttribute('data-permanent')) nextBtn.classList.remove('hidden');
+      };
+      if (btnExtra > 0) activeTimers.push(setTimeout(showBtn, btnExtra));
+      else showBtn();
     },delayMs));
   }
   if (el.hasAttribute('data-spotlight')) runSpotlightSequence(el);
