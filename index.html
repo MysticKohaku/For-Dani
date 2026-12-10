@@ -392,7 +392,7 @@ body.scene-calm .nav-btn-primary:hover{background:rgba(255,255,255,.9);border-co
 
 <script>
 const AUDIO_FILES = {
-  'main': ['beginning-song.mp3', 'birthday.mp3'],
+  'main': ['beginning-song.mp3', 'Beginning-song.mp3', 'main.mp3', 'birthday.mp3'],
   'about-me': ['fushinocarte.mp3', 'Fushinocarte.mp3', 'fushinocarte.m4a'],
   'about-you': ['a-world-at-peace.mp3', 'A World at Peace.mp3'],
   'why-no-contact': ['whisper-a-secret-to-me.mp3', 'Whisper a Secret to Me (Instrumental Version).mp3'],
@@ -459,7 +459,7 @@ const entranceMessages = [
   }
 })();
 
-/* DUAL-DECK AUDIO CROSSFADER + NORMALIZED WAVES & WIND */
+/* DUAL-DECK AUDIO CROSSFADER + GENTLE WAVES & WIND */
 const isHttp = location.protocol.startsWith('http');
 let audioCtx=null, masterGain=null, duckGain=null, seqFadeGain=null, pianoFilter=null, synthGain=null, mp3BusGain=null;
 let waveGain=null, waveFilter=null, windGain=null, windFilter=null;
@@ -482,8 +482,7 @@ function createNoiseBuffer(ctx) {
     const w=Math.random()*2-1;
     b0=.99886*b0+w*.0555179; b1=.99332*b1+w*.0750759; b2=.969*b2+w*.153852; b3=.8665*b3+w*.3104856;
     b4=.55*b4+w*.5329522; b5=-.7616*b5-w*.016898;
-    // Normalized cleanly (6x louder than before so filtered ocean & wind are clearly audible)
-    d[i]=(b0+b1+b2+b3+b4+b5+b6+w*.5362)*.24; b6=w*.115926;
+    d[i]=(b0+b1+b2+b3+b4+b5+b6+w*.5362)*.16; b6=w*.115926;
   }
   return buf;
 }
@@ -535,12 +534,12 @@ function initAudioGraph() {
 
     const buf = createNoiseBuffer(audioCtx);
     const wSrc=audioCtx.createBufferSource(); wSrc.buffer=buf; wSrc.loop=true;
-    waveFilter=audioCtx.createBiquadFilter(); waveFilter.type='lowpass'; waveFilter.frequency.value=340; waveFilter.Q.value=.85;
+    waveFilter=audioCtx.createBiquadFilter(); waveFilter.type='lowpass'; waveFilter.frequency.value=280; waveFilter.Q.value=.7;
     waveGain=audioCtx.createGain(); waveGain.gain.value=.0001;
     wSrc.connect(waveFilter); waveFilter.connect(waveGain); waveGain.connect(masterGain); wSrc.start();
 
     const bSrc=audioCtx.createBufferSource(); bSrc.buffer=buf; bSrc.loop=true;
-    windFilter=audioCtx.createBiquadFilter(); windFilter.type='bandpass'; windFilter.frequency.value=480; windFilter.Q.value=1.6;
+    windFilter=audioCtx.createBiquadFilter(); windFilter.type='bandpass'; windFilter.frequency.value=380; windFilter.Q.value=2.0;
     windGain=audioCtx.createGain(); windGain.gain.value=.0001;
     bSrc.connect(windFilter); windFilter.connect(windGain); windGain.connect(masterGain); bSrc.start();
 
@@ -556,9 +555,9 @@ function initAudioGraph() {
       windAudioPhase += dt * currentWindSpeed * 0.55;
       const now = audioCtx.currentTime;
       const ws = (Math.sin(waveAudioPhase) + 1) * 0.5, bs = (Math.sin(windAudioPhase + 1.8) + 1) * 0.5;
-      waveFilter.frequency.setTargetAtTime(220 + (420 + 260 * currentWaveSpeed) * ws, now, .18);
+      waveFilter.frequency.setTargetAtTime(190 + (180 + 150 * currentWaveSpeed) * ws, now, .18);
       waveGain.gain.setTargetAtTime(Math.max(.0001, natureTargetWave * natureFadeScale * (.42 + .58 * ws)), now, .25);
-      windFilter.frequency.setTargetAtTime(280 + (260 + 240 * currentWindSpeed) * bs, now, .22);
+      windFilter.frequency.setTargetAtTime(250 + (140 + 130 * currentWindSpeed) * bs, now, .22);
       windGain.gain.setTargetAtTime(Math.max(.0001, natureTargetWind * natureFadeScale * (.38 + .62 * bs)), now, .35);
     }, 90);
   } catch (e) {}
@@ -600,8 +599,8 @@ function fadeDeck(d, targetRatio, ms, pauseAfter = false) {
 }
 
 function setNatureSounds(mode) {
-  if (mode==='waves-soft') { natureTargetWave=.18; natureTargetWind=0; }
-  else if (mode==='waves-wind') { natureTargetWave=.36; natureTargetWind=.24; }
+  if (mode==='waves-soft') { natureTargetWave=.045; natureTargetWind=0; }
+  else if (mode==='waves-wind') { natureTargetWave=.085; natureTargetWind=.055; }
   else { natureTargetWave=0; natureTargetWind=0; }
 }
 
@@ -669,7 +668,6 @@ function stopAllMusic(immediate = false) {
       try { d.el.pause(); if (d.el.src && d.el.readyState > 0) d.el.currentTime = 0; } catch (e) {}
     });
   } else {
-    // Longer 3.6s fadeout
     if (audioCtx && synthGain) {
       synthGain.gain.setTargetAtTime(0, audioCtx.currentTime, 0.9);
       setTimeout(stopSynthOnly, 3600);
@@ -808,7 +806,6 @@ function playMusicTrack(name) {
   if (!name || activeTrack===name) return;
   initAudioGraph();
 
-  // Long smooth 2.6s fade-out of previous music
   const prevDeck = decks[activeDeckIdx];
   const hadPrev = Boolean(prevDeck.track || stepTimer);
   if (prevDeck.track) fadeDeck(prevDeck, 0, 2600, true);
@@ -1110,7 +1107,6 @@ function applySlideEffects(el) {
   setMusicDuck(el.hasAttribute('data-duck'));
   setNatureSounds(el.getAttribute('data-nature')||'');
 
-  // Last slide: linger peacefully with wind + waves, then slowly fade them away into silence
   if (el.hasAttribute('data-fade-nature')) {
     activeTimers.push(setTimeout(() => {
       const startScale = natureFadeScale;
