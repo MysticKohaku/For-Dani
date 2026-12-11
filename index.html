@@ -262,14 +262,14 @@ body.scene-calm .nav-btn-primary:hover{background:rgba(255,255,255,.9);border-co
 
 <div id="white-ambience" class="white-ambience"></div>
 <canvas id="bg-canvas"></canvas>
-<button id="sound-toggle" aria-label="Alternar som">♪ Som</button>
+<button id="sound-toggle" aria-label="Toggle sound">♪ Sound</button>
 
 <section id="entrance">
   <div class="entrance-ornament">✦</div>
   <h1 class="entrance-title">For, Dani.</h1>
   <p id="entrance-whisper" class="entrance-whisper"></p>
   <button id="enter-btn" class="entrance-btn">Open</button>
-  <p class="entrance-sound-hint">♪ melhor com som</p>
+  <p class="entrance-sound-hint">♪ better with sound</p>
 </section>
 
 <main id="book-wrapper">
@@ -362,7 +362,6 @@ body.scene-calm .nav-btn-primary:hover{background:rgba(255,255,255,.9);border-co
     <div class="page" data-branch="about-you" data-theme="hush" data-scene="mist" data-duck="true" data-delay="1400"><div class="page-content"><p>In the end,<br>You desired something that you'll "<span class="special">never</span>" get,<br>Merely for the fact,<br>That it was "<span class="special">not</span>" your true wish.</p></div></div>
     <div class="page" data-branch="about-you"><span class="page-label">About you</span><div class="page-content"><p>There's no point on further dialogue between us,<br>I'd be lying if I didn't desire it,<br>But deep down it's not worth it, for you or me.</p></div></div>
     <div class="page" data-branch="about-you"><span class="page-label">About you</span><div class="page-content"><p>Even if everything was a mere temporary lie,<br>Even if I knew the final result,<br>I wish it was true.</p></div></div>
-    <!-- Unique Centered Sanctuary Finale for About You -->
     <div class="page" data-branch="about-you" data-theme="sanctuary" data-scene="sanctuary" data-delay="850">
       <div class="page-content">
         <div class="sanctuary-ornament">✦</div>
@@ -370,7 +369,7 @@ body.scene-calm .nav-btn-primary:hover{background:rgba(255,255,255,.9);border-co
       </div>
     </div>
 
-    <!-- REASON (formerly Why no contact?) -->
+    <!-- REASON -->
     <div class="page" data-branch="why-no-contact" data-music="why-no-contact"><span class="page-label">Reason</span><div class="page-content"><p>Não leves a mal, não me importo e quero que continues.</p></div></div>
     <div class="page" data-branch="why-no-contact" data-theme="dim" data-scene="dim" data-duck="true"><span class="page-label">Reason</span><div class="page-content"><p>Cada vez que o vejo sorrir ao telemóvel,<br>Cada vez que oiço o telemóvel dele a vibrar,<br>Cada vez que vejo uma mensagem tua no telemóvel dele,<br>Cada vez que vejo a tua foto,</p></div></div>
     <div class="page" data-branch="why-no-contact" data-theme="dim" data-scene="dim" data-duck="true"><span class="page-label">Reason</span><div class="page-content"><p>Cada vez que penso que estiveram juntos,<br>Cada vez que ele me diz as coisas que fizeram,<br>Cada vez que diz que vai ter contigo ou que te tem a ti,<br>Cada vez que me atira isso à cara...</p></div></div>
@@ -437,14 +436,23 @@ body.scene-calm .nav-btn-primary:hover{background:rgba(255,255,255,.9);border-co
 
 <script>
 const AUDIO_FILES = {
-  'main': ['beginning-song.mp3', 'Beginning-song.mp3', 'main.mp3', 'birthday.mp3'],
+  'main': ['beginning-song.mp3', 'Beginning-song.mp3', 'Beginning-Song.mp3', 'beginning song.mp3', 'Beginning song.mp3', 'main.mp3'],
   'about-me': ['fushinocarte.mp3', 'Fushinocarte.mp3', 'fushinocarte.m4a'],
   'about-you': ['a-world-at-peace.mp3', 'A World at Peace.mp3'],
   'why-no-contact': ['whisper-a-secret-to-me.mp3', 'Whisper a Secret to Me (Instrumental Version).mp3'],
   'moonlight': ['moonlight-sonata.mp3', 'Moonlight Sonata (1st Movement).mp3'],
   'daylight': ['after-moonlight.mp3']
 };
-const MP3_NICE_VOL = 0.20;
+
+/* Per-track balanced playback volumes (Beginning & After Moonlight raised cleanly) */
+const TRACK_VOL = {
+  'main': 0.60,
+  'about-me': 0.20,
+  'about-you': 0.20,
+  'why-no-contact': 0.20,
+  'moonlight': 0.30,
+  'daylight': 0.60
+};
 const failedFiles = {};
 
 /* Bimby Photo Loader */
@@ -466,12 +474,23 @@ const failedFiles = {};
   };
 })();
 
+/* English Opening Descriptions */
 const entranceMessages = [
-  "Algumas palavras nunca foram feitas para serem ditas em voz alta — apenas guardadas aqui, à tua espera.",
-  "Cada vez que abres isto, há algo que fica nas entrelinhas.",
-  "Se estás a ler isto, já estavas nos meus pensamentos.",
-  "Nem tudo precisa de ser dito de uma vez. Apenas o que importa.",
-  "Um lugar calmo para tudo o que nunca soube bem como te dizer."
+  "Some words were never meant to be spoken out loud — only kept quietly here, waiting for you.",
+  "Every time you open this, something remains between the lines.",
+  "If you're reading this, you were already on my mind.",
+  "Not everything needs to be said all at once. Only what matters.",
+  "A quiet place for everything I never quite knew how to tell you.",
+  "Some things are easier to write than to say out loud.",
+  "You didn't have to come back here, yet you did.",
+  "Every refresh leaves a little more behind.",
+  "Not every feeling asks to be answered.",
+  "Between the lines is where the truth usually sits.",
+  "A few honest thoughts, left where only you would look.",
+  "Some chapters don't need noise to mean something.",
+  "If you're still here, take your time with the words.",
+  "Even silence carries its own kind of care.",
+  "Written without expecting anything in return."
 ];
 (function(){
   const el = document.getElementById('entrance-whisper');
@@ -550,7 +569,7 @@ function initAudioGraph() {
     duckGain.gain.value = isDucked ? .22 : 1;
     seqFadeGain.gain.value = musicFadeVol;
     synthGain.gain.value = 1;
-    mp3BusGain.gain.value = MP3_NICE_VOL;
+    mp3BusGain.gain.value = 1.0;
 
     const dL=audioCtx.createDelay(1), dR=audioCtx.createDelay(1), fL=audioCtx.createGain(), fR=audioCtx.createGain();
     const wF=audioCtx.createBiquadFilter(), wG=audioCtx.createGain();
@@ -608,19 +627,28 @@ function initAudioGraph() {
   } catch (e) {}
 }
 
-function getFileElemVol() { return isMuted ? 0 : (MP3_NICE_VOL * (isDucked ? .22 : 1) * musicFadeVol); }
+function getTrackBaseVol(trackName) {
+  return TRACK_VOL[trackName] !== undefined ? TRACK_VOL[trackName] : 0.20;
+}
 
-function fadeDeck(d, targetRatio, ms, pauseAfter = false) {
+function getFileElemVol(d) {
+  const base = getTrackBaseVol(d.track);
+  return isMuted ? 0 : (base * (isDucked ? .22 : 1) * musicFadeVol);
+}
+
+function fadeDeck(d, activeFlag, ms, pauseAfter = false) {
   if (d.volTimer) { clearInterval(d.volTimer); d.volTimer = null; }
   if (d.pauseTimer) { clearTimeout(d.pauseTimer); d.pauseTimer = null; }
 
+  const base = getTrackBaseVol(d.track);
   if (d.gain && audioCtx) {
+    const targetGain = activeFlag ? base : 0;
     const now = audioCtx.currentTime;
     d.gain.gain.cancelScheduledValues(now);
     d.gain.gain.setValueAtTime(d.gain.gain.value, now);
-    d.gain.gain.linearRampToValueAtTime(targetRatio, now + ms / 1000);
+    d.gain.gain.linearRampToValueAtTime(targetGain, now + ms / 1000);
   } else {
-    const targetElVol = targetRatio * getFileElemVol();
+    const targetElVol = activeFlag ? getFileElemVol(d) : 0;
     const startVol = d.vol;
     const steps = Math.max(1, Math.round(ms / 30));
     let s = 0;
@@ -652,7 +680,7 @@ function setMusicFade(vol) {
   try {
     if (audioCtx && seqFadeGain) seqFadeGain.gain.setTargetAtTime(musicFadeVol, audioCtx.currentTime, 0.9);
     decks.forEach((d, i) => {
-      if (!d.gain && i === activeDeckIdx && d.track) { d.vol = getFileElemVol(); d.el.volume = d.vol; }
+      if (!d.gain && i === activeDeckIdx && d.track) { d.vol = getFileElemVol(d); d.el.volume = d.vol; }
     });
   } catch (e) {}
 }
@@ -721,10 +749,10 @@ function stopAllMusic(immediate = false) {
 
 const TRACKS = {
   'main': { interval:520, steps:[
-    {b:[130.81,196],m:329.63,d:2.4,v:.12},{m:392,d:1.8,v:.11},{m:523.25,d:2.6,v:.14},{m:493.88,d:2,v:.12},
-    {b:[110,164.81],m:440,d:2.5,v:.13},{m:392,d:1.8,v:.11},{m:329.63,d:2.4,v:.12},{m:293.66,d:2,v:.10},
-    {b:[87.31,174.61],m:349.23,d:2.4,v:.12},{m:329.63,d:1.8,v:.11},{m:293.66,d:2.2,v:.11},{m:261.63,d:2,v:.10},
-    {b:[98,196],m:293.66,d:2.6,v:.12},{m:329.63,d:2,v:.11},{m:293.66,d:2.6,v:.11},{}
+    {b:[130.81,196],m:329.63,d:2.4,v:.16},{m:392,d:1.8,v:.14},{m:523.25,d:2.6,v:.18},{m:493.88,d:2,v:.15},
+    {b:[110,164.81],m:440,d:2.5,v:.17},{m:392,d:1.8,v:.14},{m:329.63,d:2.4,v:.15},{m:293.66,d:2,v:.13},
+    {b:[87.31,174.61],m:349.23,d:2.4,v:.16},{m:329.63,d:1.8,v:.14},{m:293.66,d:2.2,v:.14},{m:261.63,d:2,v:.13},
+    {b:[98,196],m:293.66,d:2.6,v:.16},{m:329.63,d:2,v:.14},{m:293.66,d:2.6,v:.14},{}
   ]},
   'about-me': { interval:520, steps:[
     {b:[87.31,174.61],m:440,d:2.4,v:.12},{m:392,d:1.8,v:.10},{m:329.63,d:2.2,v:.11},{m:261.63,d:1.8,v:.10},
@@ -745,16 +773,16 @@ const TRACKS = {
 };
 
 const DAYLIGHT_STEPS = [
-  {dt:260, n:[[65.41,4.2,.11],[130.81,3.8,.08],[783.99,1.8,.09]]},{dt:260, n:[[1046.5,2.2,.10]]},{dt:280, n:[[1174.66,2.2,.10]]},
-  {dt:1350, n:[[1318.51,3,.12]]},{dt:950, n:[[1174.66,2,.09]]},{dt:1100, n:[[1046.5,2.2,.08]]},
-  {dt:260, n:[[98,4.2,.11],[196,3.8,.08],[783.99,1.8,.09]]},{dt:260, n:[[987.77,2.2,.10]]},{dt:280, n:[[1174.66,2.2,.10]]},
-  {dt:1350, n:[[1318.51,3,.12]]},{dt:950, n:[[1174.66,2,.09]]},{dt:1100, n:[[987.77,2.2,.08]]},
-  {dt:260, n:[[55,4.2,.11],[110,3.8,.08],[659.25,1.8,.09]]},{dt:260, n:[[880,2.2,.10]]},{dt:280, n:[[987.77,2.2,.10]]},
-  {dt:1350, n:[[1046.5,3,.12]]},{dt:950, n:[[987.77,2,.09]]},{dt:1100, n:[[880,2.2,.08]]},
-  {dt:260, n:[[87.31,4.2,.11],[174.61,3.8,.08],[698.46,1.8,.09]]},{dt:260, n:[[880,2.2,.10]]},{dt:280, n:[[1046.5,2.2,.10]]},
-  {dt:1350, n:[[1318.51,3,.12]]},{dt:950, n:[[1174.66,2,.09]]},{dt:1150, n:[[1046.5,2.4,.09]]},
-  {dt:180, n:[[130.81,3.4,.11],[196,2.8,.08]]},{dt:170, n:[[261.63,2.4,.09]]},{dt:170, n:[[329.63,2.4,.09]]},{dt:170, n:[[392,2.4,.10]]},
-  {dt:180, n:[[523.25,2.6,.10]]},{dt:180, n:[[659.25,2.8,.10]]},{dt:190, n:[[783.99,3,.11]]},{dt:220, n:[[1046.5,3.4,.12]]},{dt:1600, n:[[1318.51,3.8,.12]]}
+  {dt:260, n:[[65.41,4.2,.15],[130.81,3.8,.11],[783.99,1.8,.13]]},{dt:260, n:[[1046.5,2.2,.13]]},{dt:280, n:[[1174.66,2.2,.13]]},
+  {dt:1350, n:[[1318.51,3,.16]]},{dt:950, n:[[1174.66,2,.12]]},{dt:1100, n:[[1046.5,2.2,.11]]},
+  {dt:260, n:[[98,4.2,.15],[196,3.8,.11],[783.99,1.8,.13]]},{dt:260, n:[[987.77,2.2,.13]]},{dt:280, n:[[1174.66,2.2,.13]]},
+  {dt:1350, n:[[1318.51,3,.16]]},{dt:950, n:[[1174.66,2,.12]]},{dt:1100, n:[[987.77,2.2,.11]]},
+  {dt:260, n:[[55,4.2,.15],[110,3.8,.11],[659.25,1.8,.13]]},{dt:260, n:[[880,2.2,.13]]},{dt:280, n:[[987.77,2.2,.13]]},
+  {dt:1350, n:[[1046.5,3,.16]]},{dt:950, n:[[987.77,2,.12]]},{dt:1100, n:[[880,2.2,.11]]},
+  {dt:260, n:[[87.31,4.2,.15],[174.61,3.8,.11],[698.46,1.8,.13]]},{dt:260, n:[[880,2.2,.13]]},{dt:280, n:[[1046.5,2.2,.13]]},
+  {dt:1350, n:[[1318.51,3,.16]]},{dt:950, n:[[1174.66,2,.12]]},{dt:1150, n:[[1046.5,2.4,.12]]},
+  {dt:180, n:[[130.81,3.4,.15],[196,2.8,.11]]},{dt:170, n:[[261.63,2.4,.12]]},{dt:170, n:[[329.63,2.4,.12]]},{dt:170, n:[[392,2.4,.13]]},
+  {dt:180, n:[[523.25,2.6,.14]]},{dt:180, n:[[659.25,2.8,.14]]},{dt:190, n:[[783.99,3,.15]]},{dt:220, n:[[1046.5,3.4,.16]]},{dt:1600, n:[[1318.51,3.8,.16]]}
 ];
 
 const MOONLIGHT_BARS = [
@@ -775,7 +803,7 @@ function startSynthTrack(name) {
   const now = audioCtx.currentTime;
   synthGain.gain.cancelScheduledValues(now);
   synthGain.gain.setValueAtTime(0, now);
-  synthGain.gain.linearRampToValueAtTime(1, now + 2.0);
+  synthGain.gain.linearRampToValueAtTime((name==='main'||name==='daylight') ? 1.45 : 1.0, now + 2.0);
 
   if (name==='moonlight') {
     let step=0; const total=MOONLIGHT_BARS.length*12;
@@ -805,8 +833,8 @@ function startSynthTrack(name) {
   const schedule=()=>{
     if (!audioCtx || activeTrack!==name) return;
     const t=audioCtx.currentTime, item=def.steps[idx%def.steps.length];
-    if (item.b) { playPianoNote(item.b[0],t,3,.09); playPianoNote(item.b[1],t,2.6,.07); }
-    if (item.m) playPianoNote(item.m, t+.01, item.d||1.8, item.v||.11);
+    if (item.b) { playPianoNote(item.b[0],t,3,.11); playPianoNote(item.b[1],t,2.6,.08); }
+    if (item.m) playPianoNote(item.m, t+.01, item.d||1.8, item.v||.13);
     idx++; stepTimer=setTimeout(schedule, def.interval * tempoMult);
   };
   schedule();
@@ -863,7 +891,7 @@ function playMusicTrack(name) {
 }
 
 soundToggleBtn.addEventListener('click', () => {
-  isMuted=!isMuted; soundToggleBtn.textContent=isMuted?'♪ Sem som':'♪ Som';
+  isMuted=!isMuted; soundToggleBtn.textContent=isMuted?'♪ Muted':'♪ Sound';
   try {
     if (audioCtx && masterGain) masterGain.gain.setTargetAtTime(isMuted?0:1, audioCtx.currentTime, .12);
     decks.forEach((d,i)=>{ if (!d.gain && i===activeDeckIdx && d.track) fadeDeck(d, 1, 200, false); });
@@ -930,7 +958,6 @@ function drawOceanAndSky(w,h,t,dawn,ot) {
       ctx.fillStyle=`rgba(241,245,249,${(.25+.65*Math.abs(Math.sin(s.phase)))*sf})`;
       ctx.beginPath(); ctx.arc(s.x,s.y,s.r,0,Math.PI*2); ctx.fill();
     }
-    // Occasional gentle shooting star on moonlit night
     if (dawn < 0.15) {
       if (!shootingStar.active && t > shootingStar.nextAt) {
         shootingStar.active = true;
@@ -977,7 +1004,6 @@ function drawOceanAndSky(w,h,t,dawn,ot) {
       ctx.arc(42,-3,31-m1*2,0,Math.PI*2); ctx.arc(70,8,22+m2*1.5,0,Math.PI*2); ctx.arc(16,12,30,0,Math.PI*2);
       ctx.fill(); ctx.restore();
     }
-    // Delicate sunlit air motes in daylight
     for (const a of airMotes) {
       a.x += a.vx; a.y += a.vy;
       if (a.x > w + 10) a.x = -10;
@@ -1038,7 +1064,6 @@ function renderScene(time) {
     }
     if (alive===0) { stopScene(); return; }
   } else if (currentScene==='mist') {
-    // Soft volumetric drifting mist banks + fine rising dust motes
     for (const f of fogBanks) {
       const fx = (f.x + Math.sin(t * 0.14 + f.phase) * 90 + t * f.speed) % (w + f.rx * 2);
       const drawX = fx < -f.rx ? fx + w + f.rx * 2 : fx;
@@ -1054,7 +1079,6 @@ function renderScene(time) {
       ctx.fillStyle=`rgba(232,232,238,${m.alpha})`; ctx.beginPath(); ctx.arc(m.x,m.y,m.r,0,Math.PI*2); ctx.fill();
     }
   } else if (currentScene==='deep') {
-    // Deep midnight twilight aura & quiet distant stardust
     const aura = ctx.createRadialGradient(w*.5, h*.48, 20, w*.5, h*.48, Math.max(w,h)*.55);
     aura.addColorStop(0, `rgba(30, 58, 138, ${0.14 + 0.05 * Math.sin(t * 0.6)})`);
     aura.addColorStop(1, 'rgba(12, 16, 27, 0)');
@@ -1067,13 +1091,11 @@ function renderScene(time) {
       ctx.beginPath(); ctx.arc(d.x, d.y, d.r, 0, Math.PI * 2); ctx.fill();
     }
   } else if (currentScene==='dim') {
-    // Moody heavy overcast shadow vignette pulse
     const vig = ctx.createRadialGradient(w*.5, h*.5, w*.15, w*.5, h*.5, Math.max(w,h)*.7);
     vig.addColorStop(0, 'rgba(0,0,0,0)');
     vig.addColorStop(1, `rgba(0,0,0,${0.32 + 0.08 * Math.sin(t * 0.8)})`);
     ctx.fillStyle = vig; ctx.fillRect(0, 0, w, h);
   } else if (currentScene==='sanctuary') {
-    // Unique warm pearl-rose sanctuary glow + gentle golden/rose bokeh motes
     const glow = ctx.createRadialGradient(w*.5, h*.5, 10, w*.5, h*.5, Math.max(w,h)*.52);
     glow.addColorStop(0, `rgba(255, 255, 255, ${0.75 + 0.12 * Math.sin(t * 0.7)})`);
     glow.addColorStop(0.55, 'rgba(253, 236, 240, 0.35)');
