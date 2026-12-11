@@ -22,23 +22,35 @@ body{
 }
 button{touch-action:manipulation;user-select:none;-webkit-tap-highlight-color:transparent;}
 
-.white-ambience{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden;transition:opacity 1.1s ease;}
+/* Enhanced Minimal White Ambiance */
+.white-ambience{
+  position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden;
+  box-shadow:inset 0 0 130px rgba(242,228,233,.65);
+  transition:opacity 1.1s ease;
+}
 .white-ambience::before{
-  content:"";position:absolute;width:70vmax;height:70vmax;top:-18%;left:-12%;border-radius:50%;
-  background:radial-gradient(circle,rgba(253,242,244,.82) 0%,rgba(255,255,255,0) 68%);
-  animation:lightDriftA 18s ease-in-out infinite alternate;
+  content:"";position:absolute;width:78vmax;height:78vmax;top:-22%;left:-16%;border-radius:50%;
+  background:radial-gradient(circle,rgba(252,228,235,.95) 0%,rgba(255,255,255,0) 66%);
+  animation:lightDriftA 16s ease-in-out infinite alternate;
 }
 .white-ambience::after{
-  content:"";position:absolute;width:62vmax;height:62vmax;bottom:-20%;right:-12%;border-radius:50%;
-  background:radial-gradient(circle,rgba(244,239,235,.88) 0%,rgba(255,255,255,0) 68%);
-  animation:lightDriftB 22s ease-in-out infinite alternate;
+  content:"";position:absolute;width:72vmax;height:72vmax;bottom:-22%;right:-15%;border-radius:50%;
+  background:radial-gradient(circle,rgba(241,233,227,.95) 0%,rgba(255,255,255,0) 66%);
+  animation:lightDriftB 20s ease-in-out infinite alternate;
 }
-@keyframes lightDriftA{from{transform:translate(0,0) scale(1);}to{transform:translate(6vw,5vh) scale(1.08);}}
-@keyframes lightDriftB{from{transform:translate(0,0) scale(1);}to{transform:translate(-6vw,-4vh) scale(1.1);}}
-.mote{position:absolute;bottom:-12px;border-radius:50%;opacity:0;animation:floatMote linear infinite;}
-@keyframes floatMote{0%{transform:translateY(0) translateX(0);opacity:0;}18%{opacity:.75;}82%{opacity:.6;}100%{transform:translateY(-106vh) translateX(18px);opacity:0;}}
+@keyframes lightDriftA{from{transform:translate(0,0) scale(1);}to{transform:translate(8vw,6vh) scale(1.1);}}
+@keyframes lightDriftB{from{transform:translate(0,0) scale(1);}to{transform:translate(-7vw,-5vh) scale(1.12);}}
+.mote{position:absolute;bottom:-14px;border-radius:50%;opacity:0;animation:floatMote linear infinite;}
+@keyframes floatMote{
+  0%{transform:translateY(0) translateX(0) scale(.85);opacity:0;}
+  20%{opacity:.95;}
+  50%{transform:translateY(-52vh) translateX(16px) scale(1.08);}
+  80%{opacity:.78;}
+  100%{transform:translateY(-108vh) translateX(-10px) scale(.9);opacity:0;}
+}
 body.theme-deep .white-ambience,body.theme-dim .white-ambience,body.theme-hush .white-ambience,
-body.theme-blackout .white-ambience,body.scene-moon .white-ambience,body.scene-calm .white-ambience{opacity:0;}
+body.theme-blackout .white-ambience,body.theme-sanctuary .white-ambience,
+body.scene-moon .white-ambience,body.scene-calm .white-ambience{opacity:0;}
 
 #bg-canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:1;opacity:0;transition:opacity 1.6s ease;}
 #bg-canvas.is-visible{opacity:1;}
@@ -61,20 +73,24 @@ body.theme-dim #sound-toggle,body.scene-moon #sound-toggle{
 
 /* Themes */
 body.theme-deep{background:var(--deep);color:#f8fafc;}
-body.theme-deep .card,body.theme-hush .card,body.theme-blackout .card,body.scene-moon .card,body.scene-calm .card{
+body.theme-deep .card,body.theme-hush .card,body.theme-blackout .card,body.theme-sanctuary .card,
+body.scene-moon .card,body.scene-calm .card{
   background:transparent;border-color:transparent;box-shadow:none;backdrop-filter:none;
 }
 body.theme-deep .progress-track,body.theme-hush .progress-track,body.theme-blackout .progress-track,
-body.scene-moon .progress-track,body.scene-calm .progress-track{opacity:0;}
+body.theme-sanctuary .progress-track,body.scene-moon .progress-track,body.scene-calm .progress-track{opacity:0;}
 body.theme-deep .page-label,body.theme-hush .page-label,body.theme-blackout .page-label,
-body.scene-moon .page-label,body.scene-calm .page-label{display:none;}
-body.theme-deep .page,body.theme-hush .page,body.theme-blackout .page,body.scene-moon .page,body.scene-calm .page{
+body.theme-sanctuary .page-label,body.scene-moon .page-label,body.scene-calm .page-label{display:none;}
+body.theme-deep .page,body.theme-hush .page,body.theme-blackout .page,
+body.theme-sanctuary .page,body.scene-moon .page,body.scene-calm .page{
   text-align:center;padding:36px 24px 26px;
 }
 body.theme-deep .nav-bar,body.theme-hush .nav-bar,body.theme-blackout .nav-bar,
-body.scene-moon .nav-bar,body.scene-calm .nav-bar{border-top-color:transparent;justify-content:center;padding-top:8px;}
+body.theme-sanctuary .nav-bar,body.scene-moon .nav-bar,body.scene-calm .nav-bar{
+  border-top-color:transparent;justify-content:center;padding-top:8px;
+}
 body.theme-deep .page-counter,body.theme-hush .page-counter,body.theme-blackout .page-counter,
-body.scene-moon .page-counter,body.scene-calm .page-counter{display:none;}
+body.theme-sanctuary .page-counter,body.scene-moon .page-counter,body.scene-calm .page-counter{display:none;}
 
 body.theme-deep .page p{color:#e2e8f0;font-size:clamp(1.28rem,3vw,1.52rem);}
 body.theme-deep .special{color:#fff;border-bottom-color:rgba(255,255,255,.45);}
@@ -103,6 +119,19 @@ body.theme-blackout{background:#030304;color:#fafaf9;}
 body.theme-blackout .page p{color:#e4e4e7;font-size:clamp(1.24rem,2.8vw,1.48rem);}
 body.theme-blackout .nav-btn-primary{background:transparent;color:rgba(250,250,249,.55);border:1px solid rgba(250,250,249,.2);font-weight:400;}
 body.theme-blackout .nav-btn-primary:hover{color:#fff;border-color:rgba(255,255,255,.55);}
+
+/* Unique Sanctuary Centered Style (About You Finale) */
+body.theme-sanctuary{background:#fbf5f4;color:#1c1917;}
+body.theme-sanctuary .sanctuary-ornament{font-size:1rem;color:var(--accent);letter-spacing:.3em;margin-bottom:18px;opacity:.75;}
+body.theme-sanctuary .page p{
+  color:#1c1917;font-size:clamp(1.45rem,3.4vw,1.85rem);line-height:1.65;
+  text-shadow:0 2px 24px rgba(255,255,255,.95);
+}
+body.theme-sanctuary .special{color:var(--accent);border-bottom-color:rgba(136,19,55,.4);}
+body.theme-sanctuary .nav-btn-secondary{
+  background:rgba(255,255,255,.6);border-color:rgba(28,25,23,.18);color:var(--muted);backdrop-filter:blur(4px);
+}
+body.theme-sanctuary .nav-btn-secondary:hover{border-color:var(--text);color:var(--text);background:#fff;}
 
 body.scene-moon{background:#030612;color:#f8fafc;}
 body.scene-moon .page p{color:rgba(241,245,249,.94);font-size:clamp(1.25rem,2.8vw,1.5rem);text-shadow:0 2px 24px rgba(0,0,0,.9);}
@@ -155,7 +184,7 @@ body.scene-calm .nav-btn-primary:hover{background:rgba(255,255,255,.9);border-co
 /* Entrance */
 #entrance{
   position:fixed;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:center;
-  text-align:center;padding:32px;z-index:10;background:rgba(255,255,255,.88);backdrop-filter:blur(4px);
+  text-align:center;padding:32px;z-index:10;background:rgba(255,255,255,.82);backdrop-filter:blur(4px);
   transition:opacity 1s ease,transform 1s cubic-bezier(.22,1,.36,1),visibility 1s;
 }
 #entrance.fade-out{opacity:0;transform:scale(1.04);visibility:hidden;pointer-events:none;}
@@ -171,7 +200,7 @@ body.scene-calm .nav-btn-primary:hover{background:rgba(255,255,255,.9);border-co
 /* Card & Pages */
 #book-wrapper{position:relative;z-index:5;width:100%;max-width:680px;padding:20px;opacity:0;transform:translateY(24px);transition:opacity .9s ease .2s,transform .9s cubic-bezier(.22,1,.36,1) .2s;pointer-events:none;}
 #book-wrapper.is-open{opacity:1;transform:translateY(0);pointer-events:auto;}
-.card{background:rgba(255,255,255,.92);backdrop-filter:blur(8px);border:1px solid var(--border);border-radius:22px;box-shadow:0 25px 60px -15px rgba(28,25,23,.06);overflow:hidden;transition:background-color 1s ease,border-color 1s ease,box-shadow 1s ease;}
+.card{background:rgba(255,255,255,.90);backdrop-filter:blur(8px);border:1px solid var(--border);border-radius:22px;box-shadow:0 25px 60px -15px rgba(28,25,23,.06);overflow:hidden;transition:background-color 1s ease,border-color 1s ease,box-shadow 1s ease;}
 .progress-track{width:100%;height:2px;background:var(--track);transition:opacity .7s ease;}
 .progress-fill{height:100%;width:10%;background:var(--accent);transition:width .6s cubic-bezier(.22,1,.36,1);}
 .pages-stage{position:relative;min-height:270px;}
@@ -257,7 +286,7 @@ body.scene-calm .nav-btn-primary:hover{background:rgba(255,255,255,.9);border-co
     <div class="page" data-branch="normal"><span class="page-label">VI.</span><div class="page-content"><p>Valorizei muito o tempo que estive contigo,<br>És simplesmente maravilhosa.</p></div></div>
     <div class="page" data-branch="normal"><span class="page-label">VII.</span><div class="page-content"><p>Ainda te adoro,<br>A maior prova que te adoro é que genuinamente te quero fazer <span class="special">feliz</span>, e adoro-te por aquilo que és.</p></div></div>
     <div class="page" data-branch="normal"><span class="page-label">VIII.</span><div class="page-content"><p>Já não sou o teu Moni,<br>Mas o meu desejo é o mesmo.</p></div></div>
-    <div class="page" data-branch="normal" data-theme="deep" data-duck="true" data-spotlight="true" data-spotlight-auto="choices" data-phrase-ms="3000">
+    <div class="page" data-branch="normal" data-theme="deep" data-scene="deep" data-duck="true" data-spotlight="true" data-spotlight-auto="choices" data-phrase-ms="3000">
       <div class="page-content phrase-spotlight">
         <p class="spotlight-line" data-phrases="Já não necessitam de mim,|mas mesmo assim,|quando precisares|Estarei aqui,|À espera,|Porque és importante,|Sempre vais ser.|Obrigado pelo teu tempo."></p>
         <div class="spotlight-dots"></div>
@@ -270,7 +299,7 @@ body.scene-calm .nav-btn-primary:hover{background:rgba(255,255,255,.9);border-co
       <p class="choices-sub">Explora as opções antes de decidir terminar.</p>
       <div class="choices-grid">
         <button id="btn-about-you" class="choice-btn">About you</button>
-        <button id="btn-why-choices" class="choice-btn hidden">Why no contact?</button>
+        <button id="btn-why-choices" class="choice-btn hidden">Reason</button>
         <button id="btn-about-me" class="choice-btn">About me</button>
         <button id="btn-secret" class="secret-btn stage-0"><span>Secret</span><span id="secret-progress" class="secret-badge">0 / 3 explorados</span></button>
         <button id="btn-end-main" class="choice-btn choice-btn-end">End</button>
@@ -333,15 +362,24 @@ body.scene-calm .nav-btn-primary:hover{background:rgba(255,255,255,.9);border-co
     <div class="page" data-branch="about-you" data-theme="hush" data-scene="mist" data-duck="true" data-delay="1400"><div class="page-content"><p>In the end,<br>You desired something that you'll "<span class="special">never</span>" get,<br>Merely for the fact,<br>That it was "<span class="special">not</span>" your true wish.</p></div></div>
     <div class="page" data-branch="about-you"><span class="page-label">About you</span><div class="page-content"><p>There's no point on further dialogue between us,<br>I'd be lying if I didn't desire it,<br>But deep down it's not worth it, for you or me.</p></div></div>
     <div class="page" data-branch="about-you"><span class="page-label">About you</span><div class="page-content"><p>Even if everything was a mere temporary lie,<br>Even if I knew the final result,<br>I wish it was true.</p></div></div>
-    <div class="page" data-branch="about-you"><span class="page-label">About you</span><div class="page-content"><p>Never forget,<br>I'm <span class="special">here</span> for you.</p></div></div>
+    <!-- Unique Centered Sanctuary Finale for About You -->
+    <div class="page" data-branch="about-you" data-theme="sanctuary" data-scene="sanctuary" data-delay="850">
+      <div class="page-content">
+        <div class="sanctuary-ornament">✦</div>
+        <p>Never forget,<br>I'm <span class="special">here</span> for you.</p>
+      </div>
+    </div>
 
-    <!-- WHY NO CONTACT? -->
-    <div class="page" data-branch="why-no-contact" data-music="why-no-contact"><span class="page-label">Why no contact?</span><div class="page-content"><p>Não leves a mal, não me importo e quero que continues.</p></div></div>
-    <div class="page" data-branch="why-no-contact" data-theme="dim" data-duck="true"><span class="page-label">Why no contact?</span><div class="page-content"><p>Cada vez que o vejo sorrir ao telemóvel,<br>Cada vez que oiço o telemóvel dele a vibrar,<br>Cada vez que vejo uma mensagem tua no telemóvel dele,<br>Cada vez que vejo a tua foto,</p></div></div>
-    <div class="page" data-branch="why-no-contact" data-theme="dim" data-duck="true"><span class="page-label">Why no contact?</span><div class="page-content"><p>Cada vez que penso que estiveram juntos,<br>Cada vez que ele me diz as coisas que fizeram,<br>Cada vez que diz que vai ter contigo ou que te tem a ti,<br>Cada vez que me atira isso à cara...</p></div></div>
-    <div class="page" data-branch="why-no-contact"><span class="page-label">Why no contact?</span><div class="page-content"><p>It fills me with emotions I do not wish to bear. I ask that you understand — I am trying to be the best I can for you both.</p><p>Both of you are important to me, and I did not want to lose either of you, yet little by little, I would rather you be <span class="special">without</span> me.</p></div></div>
-    <div class="page" data-branch="why-no-contact"><span class="page-label">Why no contact?</span><div class="page-content"><p>Forgive the weight of it — it is only the manner in which I show care.</p></div></div>
-    <div class="page" data-branch="why-no-contact"><span class="page-label">Why no contact?</span><div class="page-content"><p>Let it go, don't look back — your course has changed, and this chapter has reached its end.</p></div></div>
+    <!-- REASON (formerly Why no contact?) -->
+    <div class="page" data-branch="why-no-contact" data-music="why-no-contact"><span class="page-label">Reason</span><div class="page-content"><p>Não leves a mal, não me importo e quero que continues.</p></div></div>
+    <div class="page" data-branch="why-no-contact" data-theme="dim" data-scene="dim" data-duck="true"><span class="page-label">Reason</span><div class="page-content"><p>Cada vez que o vejo sorrir ao telemóvel,<br>Cada vez que oiço o telemóvel dele a vibrar,<br>Cada vez que vejo uma mensagem tua no telemóvel dele,<br>Cada vez que vejo a tua foto,</p></div></div>
+    <div class="page" data-branch="why-no-contact" data-theme="dim" data-scene="dim" data-duck="true"><span class="page-label">Reason</span><div class="page-content"><p>Cada vez que penso que estiveram juntos,<br>Cada vez que ele me diz as coisas que fizeram,<br>Cada vez que diz que vai ter contigo ou que te tem a ti,<br>Cada vez que me atira isso à cara...</p></div></div>
+    <div class="page" data-branch="why-no-contact"><span class="page-label">Reason</span><div class="page-content"><p>It fills me with emotions I do not wish to bear.</p></div></div>
+    <div class="page" data-branch="why-no-contact"><span class="page-label">Reason</span><div class="page-content"><p>I ask that you understand — I am trying to be the best I can for you both.</p></div></div>
+    <div class="page" data-branch="why-no-contact"><span class="page-label">Reason</span><div class="page-content"><p>Both of you are important to me, and I did not want to lose either of you,</p></div></div>
+    <div class="page" data-branch="why-no-contact"><span class="page-label">Reason</span><div class="page-content"><p>Yet little by little, I would rather you be <span class="special">without</span> me.</p></div></div>
+    <div class="page" data-branch="why-no-contact"><span class="page-label">Reason</span><div class="page-content"><p>Forgive the weight of it — it is only the manner in which I show care.</p></div></div>
+    <div class="page" data-branch="why-no-contact"><span class="page-label">Reason</span><div class="page-content"><p>Let it go, don't look back — your course has changed, and this chapter has reached its end.</p></div></div>
 
     <!-- SECRET -->
     <div class="page" data-branch="secret" data-theme="blackout" data-music="stop" data-cut="true"><div class="page-content"><p class="slide-hero" style="color:#fafaf9 !important;">Oh?</p></div></div>
@@ -349,7 +387,6 @@ body.scene-calm .nav-btn-primary:hover{background:rgba(255,255,255,.9);border-co
     <div class="page" data-branch="secret" data-theme="blackout"><div class="page-content"><p>It seems I've got your attention.</p></div></div>
     <div class="page" data-branch="secret" data-theme="blackout"><div class="page-content"><p>Even if this part no longer belongs to you, the cycle continues.</p></div></div>
 
-    <!-- First Moonlight Slide: 3.8s delay to absorb background, then 4.2s ultra-slow fade-in -->
     <div class="page dreamy-text is-slow-reveal" data-branch="secret" data-theme="moon" data-scene="moon" data-music="moonlight" data-nature="waves-soft" data-delay="3800" data-btn-extra="2200">
       <div class="page-content"><p>A knight will never be the prince<br>When the prince arrives,<br>The knight will no longer be of use.</p></div>
     </div>
@@ -389,7 +426,7 @@ body.scene-calm .nav-btn-primary:hover{background:rgba(255,255,255,.9);border-co
     <div class="nav-actions">
       <button id="next-btn" class="nav-btn-primary">Next &rarr;</button>
       <button id="return-choices-btn" class="nav-btn-secondary hidden">Return</button>
-      <button id="why-btn" class="nav-btn-primary hidden">Why no contact?</button>
+      <button id="why-btn" class="nav-btn-primary hidden">Reason</button>
     </div>
   </div>
 </div>
@@ -410,7 +447,7 @@ const AUDIO_FILES = {
 const MP3_NICE_VOL = 0.20;
 const failedFiles = {};
 
-/* Resilient Bimby Image Fallback Chain */
+/* Bimby Photo Loader */
 (function(){
   const img = document.getElementById('bimby-img');
   const fallback = document.getElementById('bimby-fallback');
@@ -424,12 +461,8 @@ const failedFiles = {};
   ];
   let idx = 0;
   img.onerror = () => {
-    if (idx < alts.length) {
-      img.src = alts[idx++];
-    } else {
-      img.style.display = 'none';
-      if (fallback) fallback.style.display = 'block';
-    }
+    if (idx < alts.length) img.src = alts[idx++];
+    else { img.style.display = 'none'; if (fallback) fallback.style.display = 'block'; }
   };
 })();
 
@@ -451,18 +484,22 @@ const entranceMessages = [
   el.textContent = entranceMessages[idx];
 })();
 
+/* Enhanced Noticeable White Background Motes */
 (function(){
   const amb = document.getElementById('white-ambience');
   if (!amb) return;
-  for (let i = 0; i < 14; i++) {
+  for (let i = 0; i < 26; i++) {
     const m = document.createElement('span');
     m.className = 'mote';
-    const sz = (1.6 + Math.random() * 1.6).toFixed(1) + 'px';
+    const sizeNum = 2.0 + Math.random() * 2.4;
+    const sz = sizeNum.toFixed(1) + 'px';
     m.style.width = sz; m.style.height = sz;
-    m.style.left = (4 + Math.random() * 92).toFixed(1) + '%';
-    m.style.background = i % 3 === 0 ? 'rgba(136,19,55,0.16)' : 'rgba(120,113,108,0.14)';
-    m.style.animationDuration = (15 + Math.random() * 12).toFixed(1) + 's';
-    m.style.animationDelay = (-Math.random() * 20).toFixed(1) + 's';
+    m.style.left = (3 + Math.random() * 94).toFixed(1) + '%';
+    const isRose = i % 3 === 0;
+    m.style.background = isRose ? 'rgba(159,18,57,0.22)' : 'rgba(130,115,105,0.20)';
+    m.style.boxShadow = isRose ? '0 0 8px rgba(159,18,57,0.18)' : '0 0 6px rgba(120,113,108,0.12)';
+    m.style.animationDuration = (13 + Math.random() * 11).toFixed(1) + 's';
+    m.style.animationDelay = (-Math.random() * 22).toFixed(1) + 's';
     amb.appendChild(m);
   }
 })();
@@ -571,9 +608,7 @@ function initAudioGraph() {
   } catch (e) {}
 }
 
-function getFileElemVol() {
-  return isMuted ? 0 : (MP3_NICE_VOL * (isDucked ? .22 : 1) * musicFadeVol);
-}
+function getFileElemVol() { return isMuted ? 0 : (MP3_NICE_VOL * (isDucked ? .22 : 1) * musicFadeVol); }
 
 function fadeDeck(d, targetRatio, ms, pauseAfter = false) {
   if (d.volTimer) { clearInterval(d.volTimer); d.volTimer = null; }
@@ -617,9 +652,7 @@ function setMusicFade(vol) {
   try {
     if (audioCtx && seqFadeGain) seqFadeGain.gain.setTargetAtTime(musicFadeVol, audioCtx.currentTime, 0.9);
     decks.forEach((d, i) => {
-      if (!d.gain && i === activeDeckIdx && d.track) {
-        d.vol = getFileElemVol(); d.el.volume = d.vol;
-      }
+      if (!d.gain && i === activeDeckIdx && d.track) { d.vol = getFileElemVol(); d.el.volume = d.vol; }
     });
   } catch (e) {}
 }
@@ -682,9 +715,7 @@ function stopAllMusic(immediate = false) {
     } else {
       stopSynthOnly();
     }
-    decks.forEach(d => {
-      if (d.track) fadeDeck(d, 0, 3600, true);
-    });
+    decks.forEach(d => { if (d.track) fadeDeck(d, 0, 3600, true); });
   }
 }
 
@@ -784,14 +815,10 @@ function startSynthTrack(name) {
 function tryPlayCandidateList(d, name, list, cIdx) {
   if (activeTrack !== name) return;
   if (cIdx >= list.length) {
-    failedFiles[name] = true;
-    d.track = null;
-    startSynthTrack(name);
-    return;
+    failedFiles[name] = true; d.track = null; startSynthTrack(name); return;
   }
   const file = list[cIdx];
-  d.track = name;
-  d.vol = 0;
+  d.track = name; d.vol = 0;
   if (d.gain && audioCtx) {
     d.gain.gain.cancelScheduledValues(audioCtx.currentTime);
     d.gain.gain.setValueAtTime(0, audioCtx.currentTime);
@@ -799,14 +826,10 @@ function tryPlayCandidateList(d, name, list, cIdx) {
     d.el.volume = 0;
   }
   d.el.src = file;
-  d.el.onerror = () => {
-    if (activeTrack === name) tryPlayCandidateList(d, name, list, cIdx + 1);
-  };
+  d.el.onerror = () => { if (activeTrack === name) tryPlayCandidateList(d, name, list, cIdx + 1); };
   d.el.play().then(() => {
     if (activeTrack === name) fadeDeck(d, 1, 2400, false);
-  }).catch(() => {
-    if (activeTrack === name) tryPlayCandidateList(d, name, list, cIdx + 1);
-  });
+  }).catch(() => { if (activeTrack === name) tryPlayCandidateList(d, name, list, cIdx + 1); });
 }
 
 function playMusicTrack(name) {
@@ -822,9 +845,7 @@ function playMusicTrack(name) {
     setTimeout(()=>{ if (!activeTrack || activeTrack===name) stopSynthOnly(); }, 1800);
   }
 
-  activeTrack = name;
-  tempoMult = 1;
-  setMusicFade(1);
+  activeTrack = name; tempoMult = 1; setMusicFade(1);
   soundToggleBtn.classList.add('is-visible');
 
   const list = AUDIO_FILES[name] || [];
@@ -833,16 +854,12 @@ function playMusicTrack(name) {
     const d = decks[activeDeckIdx];
     if (d.pauseTimer) { clearTimeout(d.pauseTimer); d.pauseTimer = null; }
     if (d.volTimer) { clearInterval(d.volTimer); d.volTimer = null; }
-    setTimeout(() => {
-      if (activeTrack === name) tryPlayCandidateList(d, name, list, 0);
-    }, hadPrev ? 750 : 0);
+    setTimeout(() => { if (activeTrack === name) tryPlayCandidateList(d, name, list, 0); }, hadPrev ? 750 : 0);
     return;
   }
 
   if (synthStartTimer) clearTimeout(synthStartTimer);
-  synthStartTimer = setTimeout(() => {
-    if (activeTrack===name) startSynthTrack(name);
-  }, hadPrev ? 900 : 0);
+  synthStartTimer = setTimeout(() => { if (activeTrack===name) startSynthTrack(name); }, hadPrev ? 900 : 0);
 }
 
 soundToggleBtn.addEventListener('click', () => {
@@ -853,20 +870,37 @@ soundToggleBtn.addEventListener('click', () => {
   } catch (e) {}
 });
 
-/* CANVAS SCENES */
+/* ENHANCED MINIMAL CANVAS SCENES */
 const canvas=document.getElementById('bg-canvas'), ctx=canvas.getContext('2d');
 let currentScene=null, animId=null, stopCanvasTimer=null, dawnActive=false, dawnStartTime=0;
 let oceanPhase=0, lastRenderTime=0;
 const DAWN_DURATION=6200;
-let confettiPieces=[], mistParticles=[], stars=[], staticClouds=[];
+let confettiPieces=[], mistParticles=[], fogBanks=[], stars=[], staticClouds=[];
+let sanctuaryMotes=[], deepDust=[], airMotes=[], shootingStar={active:false,x:0,y:0,vx:0,vy:0,alpha:0,nextAt:5};
 
 function lerp(a,b,t){return a+(b-a)*t;}
 function lerpColor(c1,c2,t){return `rgb(${Math.round(lerp(c1[0],c2[0],t))},${Math.round(lerp(c1[1],c2[1],t))},${Math.round(lerp(c1[2],c2[2],t))})`;}
 
 function initSceneObjects() {
   const w=canvas.width, h=canvas.height;
-  stars=Array.from({length:120},()=>({x:Math.random()*w,y:Math.random()*(h*.56),r:.5+Math.random()*1.4,phase:Math.random()*Math.PI*2,speed:.015+Math.random()*.03}));
-  mistParticles=Array.from({length:55},()=>({x:Math.random()*w,y:Math.random()*h,r:1.2+Math.random()*2.2,vx:(Math.random()-.5)*.25,vy:-.14-Math.random()*.28,alpha:.05+Math.random()*.14}));
+  stars=Array.from({length:135},()=>({x:Math.random()*w,y:Math.random()*(h*.56),r:.5+Math.random()*1.5,phase:Math.random()*Math.PI*2,speed:.015+Math.random()*.03}));
+  mistParticles=Array.from({length:70},()=>({x:Math.random()*w,y:Math.random()*h,r:1.2+Math.random()*2.5,vx:(Math.random()-.5)*.28,vy:-.14-Math.random()*.30,alpha:.06+Math.random()*.16}));
+  fogBanks=Array.from({length:5},(_,i)=>({
+    x:(w/4)*i, y:h*(0.28+0.12*i), rx:w*0.36, speed:(i%2===0?1:-1)*(6+i*2), phase:i*1.7
+  }));
+  sanctuaryMotes=Array.from({length:32},(_,i)=>({
+    x:Math.random()*w, y:Math.random()*h, r:1.8+Math.random()*3.2,
+    vx:(Math.random()-.5)*.2, vy:-.18-Math.random()*.28,
+    rose:i%2===0, phase:Math.random()*Math.PI*2
+  }));
+  deepDust=Array.from({length:48},()=>({
+    x:Math.random()*w, y:Math.random()*h, r:.8+Math.random()*1.6,
+    vy:-.08-Math.random()*.16, phase:Math.random()*Math.PI*2
+  }));
+  airMotes=Array.from({length:24},()=>({
+    x:Math.random()*w, y:Math.random()*(h*.62), r:1+Math.random()*1.8,
+    vx:.1+Math.random()*.18, vy:-.04+Math.random()*.08, phase:Math.random()*Math.PI*2
+  }));
   const anchors=[{rx:.14,ry:.18,s:1.15},{rx:.36,ry:.12,s:.9},{rx:.62,ry:.16,s:1.25},{rx:.86,ry:.21,s:1.05},{rx:.24,ry:.33,s:.85},{rx:.52,ry:.28,s:1},{rx:.78,ry:.36,s:.92}];
   staticClouds=anchors.map((a,i)=>({x:w*a.rx,y:h*a.ry,scale:a.s*(Math.min(w,h)/760+.35),phase:i*1.3,baseAlpha:.42+(i%3)*.12}));
 }
@@ -875,7 +909,7 @@ window.addEventListener('resize',resizeCanvas); resizeCanvas();
 
 function spawnConfetti(){
   const cols=['#881337','#fb7185','#f59e0b','#e2e8f0','#fbcfe8','#38bdf8'];
-  confettiPieces=Array.from({length:115},(_,i)=>({
+  confettiPieces=Array.from({length:120},(_,i)=>({
     x:Math.random()*canvas.width,y:-20-Math.random()*(canvas.height*.5),vx:(Math.random()-.5)*3,vy:2+Math.random()*3.5,
     w:6+Math.random()*6,h:4+Math.random()*5,rot:Math.random()*Math.PI*2,vRot:(Math.random()-.5)*.14,color:cols[i%cols.length],alpha:.9
   }));
@@ -895,6 +929,32 @@ function drawOceanAndSky(w,h,t,dawn,ot) {
       s.phase+=s.speed;
       ctx.fillStyle=`rgba(241,245,249,${(.25+.65*Math.abs(Math.sin(s.phase)))*sf})`;
       ctx.beginPath(); ctx.arc(s.x,s.y,s.r,0,Math.PI*2); ctx.fill();
+    }
+    // Occasional gentle shooting star on moonlit night
+    if (dawn < 0.15) {
+      if (!shootingStar.active && t > shootingStar.nextAt) {
+        shootingStar.active = true;
+        shootingStar.x = w * (0.2 + Math.random() * 0.6);
+        shootingStar.y = h * (0.06 + Math.random() * 0.22);
+        shootingStar.vx = (Math.random() < 0.5 ? 1 : -1) * (5 + Math.random() * 3);
+        shootingStar.vy = 2.2 + Math.random() * 1.4;
+        shootingStar.alpha = 0.85;
+      }
+      if (shootingStar.active) {
+        ctx.strokeStyle = `rgba(248, 250, 252, ${shootingStar.alpha * sf})`;
+        ctx.lineWidth = 1.2;
+        ctx.beginPath();
+        ctx.moveTo(shootingStar.x, shootingStar.y);
+        ctx.lineTo(shootingStar.x - shootingStar.vx * 6, shootingStar.y - shootingStar.vy * 6);
+        ctx.stroke();
+        shootingStar.x += shootingStar.vx;
+        shootingStar.y += shootingStar.vy;
+        shootingStar.alpha -= 0.025;
+        if (shootingStar.alpha <= 0) {
+          shootingStar.active = false;
+          shootingStar.nextAt = t + 5 + Math.random() * 6;
+        }
+      }
     }
   }
 
@@ -917,11 +977,19 @@ function drawOceanAndSky(w,h,t,dawn,ot) {
       ctx.arc(42,-3,31-m1*2,0,Math.PI*2); ctx.arc(70,8,22+m2*1.5,0,Math.PI*2); ctx.arc(16,12,30,0,Math.PI*2);
       ctx.fill(); ctx.restore();
     }
+    // Delicate sunlit air motes in daylight
+    for (const a of airMotes) {
+      a.x += a.vx; a.y += a.vy;
+      if (a.x > w + 10) a.x = -10;
+      const al = (0.14 + 0.14 * Math.sin(t * 1.4 + a.phase)) * cp;
+      ctx.fillStyle = `rgba(255, 255, 255, ${al})`;
+      ctx.beginPath(); ctx.arc(a.x, a.y, a.r, 0, Math.PI * 2); ctx.fill();
+    }
   }
 
   if (dawn>.3) {
     const hz=ctx.createRadialGradient(mx,horizon*.82,10,mx,horizon*.82,w*.5);
-    hz.addColorStop(0,`rgba(255,255,255,${((dawn-.3)/.7)*.38})`); hz.addColorStop(1,'rgba(255,255,255,0)');
+    hz.addColorStop(0,`rgba(255,255,255,${((dawn-.3)/.7)*.42})`); hz.addColorStop(1,'rgba(255,255,255,0)');
     ctx.fillStyle=hz; ctx.fillRect(0,0,w,horizon);
   }
 
@@ -970,13 +1038,54 @@ function renderScene(time) {
     }
     if (alive===0) { stopScene(); return; }
   } else if (currentScene==='mist') {
-    const mg=ctx.createRadialGradient(w*.5,h*.5,20,w*.5,h*.5,w*.65);
-    mg.addColorStop(0,`rgba(228,228,231,${.03+.015*Math.sin(t*.7)})`); mg.addColorStop(1,'rgba(17,17,20,0)');
-    ctx.fillStyle=mg; ctx.fillRect(0,0,w,h);
+    // Soft volumetric drifting mist banks + fine rising dust motes
+    for (const f of fogBanks) {
+      const fx = (f.x + Math.sin(t * 0.14 + f.phase) * 90 + t * f.speed) % (w + f.rx * 2);
+      const drawX = fx < -f.rx ? fx + w + f.rx * 2 : fx;
+      const g = ctx.createRadialGradient(drawX, f.y, 10, drawX, f.y, f.rx);
+      g.addColorStop(0, 'rgba(228,228,235,0.055)');
+      g.addColorStop(1, 'rgba(17,17,20,0)');
+      ctx.fillStyle = g;
+      ctx.beginPath(); ctx.arc(drawX, f.y, f.rx, 0, Math.PI * 2); ctx.fill();
+    }
     for (const m of mistParticles) {
-      m.x+=m.vx+Math.sin(t*.4+m.y*.01)*.12; m.y+=m.vy;
+      m.x+=m.vx+Math.sin(t*.4+m.y*.01)*.14; m.y+=m.vy;
       if (m.y<-10){m.y=h+10;m.x=Math.random()*w;}
-      ctx.fillStyle=`rgba(228,228,231,${m.alpha})`; ctx.beginPath(); ctx.arc(m.x,m.y,m.r,0,Math.PI*2); ctx.fill();
+      ctx.fillStyle=`rgba(232,232,238,${m.alpha})`; ctx.beginPath(); ctx.arc(m.x,m.y,m.r,0,Math.PI*2); ctx.fill();
+    }
+  } else if (currentScene==='deep') {
+    // Deep midnight twilight aura & quiet distant stardust
+    const aura = ctx.createRadialGradient(w*.5, h*.48, 20, w*.5, h*.48, Math.max(w,h)*.55);
+    aura.addColorStop(0, `rgba(30, 58, 138, ${0.14 + 0.05 * Math.sin(t * 0.6)})`);
+    aura.addColorStop(1, 'rgba(12, 16, 27, 0)');
+    ctx.fillStyle = aura; ctx.fillRect(0, 0, w, h);
+    for (const d of deepDust) {
+      d.y += d.vy;
+      if (d.y < -10) { d.y = h + 10; d.x = Math.random() * w; }
+      const al = 0.08 + 0.14 * Math.abs(Math.sin(t * 0.9 + d.phase));
+      ctx.fillStyle = `rgba(226, 232, 240, ${al})`;
+      ctx.beginPath(); ctx.arc(d.x, d.y, d.r, 0, Math.PI * 2); ctx.fill();
+    }
+  } else if (currentScene==='dim') {
+    // Moody heavy overcast shadow vignette pulse
+    const vig = ctx.createRadialGradient(w*.5, h*.5, w*.15, w*.5, h*.5, Math.max(w,h)*.7);
+    vig.addColorStop(0, 'rgba(0,0,0,0)');
+    vig.addColorStop(1, `rgba(0,0,0,${0.32 + 0.08 * Math.sin(t * 0.8)})`);
+    ctx.fillStyle = vig; ctx.fillRect(0, 0, w, h);
+  } else if (currentScene==='sanctuary') {
+    // Unique warm pearl-rose sanctuary glow + gentle golden/rose bokeh motes
+    const glow = ctx.createRadialGradient(w*.5, h*.5, 10, w*.5, h*.5, Math.max(w,h)*.52);
+    glow.addColorStop(0, `rgba(255, 255, 255, ${0.75 + 0.12 * Math.sin(t * 0.7)})`);
+    glow.addColorStop(0.55, 'rgba(253, 236, 240, 0.35)');
+    glow.addColorStop(1, 'rgba(251, 245, 244, 0)');
+    ctx.fillStyle = glow; ctx.fillRect(0, 0, w, h);
+    for (const m of sanctuaryMotes) {
+      m.x += m.vx + Math.sin(t * 0.5 + m.phase) * 0.15;
+      m.y += m.vy;
+      if (m.y < -12) { m.y = h + 12; m.x = Math.random() * w; }
+      const al = 0.16 + 0.22 * Math.abs(Math.sin(t * 0.9 + m.phase));
+      ctx.fillStyle = m.rose ? `rgba(159, 18, 57, ${al * 0.55})` : `rgba(217, 165, 114, ${al})`;
+      ctx.beginPath(); ctx.arc(m.x, m.y, m.r, 0, Math.PI * 2); ctx.fill();
     }
   } else if (currentScene==='moon') {
     drawOceanAndSky(w,h,t,0,oceanPhase);
@@ -1092,12 +1201,13 @@ function applySlideEffects(el) {
   clearSlideTimers();
   natureFadeScale = 1;
 
-  document.body.classList.remove('theme-deep','theme-dim','theme-hush','theme-blackout','scene-moon','scene-calm');
+  document.body.classList.remove('theme-deep','theme-dim','theme-hush','theme-blackout','theme-sanctuary','scene-moon','scene-calm');
   const theme=el.getAttribute('data-theme');
   if (theme==='deep') document.body.classList.add('theme-deep');
   else if (theme==='dim') document.body.classList.add('theme-dim');
   else if (theme==='hush') document.body.classList.add('theme-hush');
   else if (theme==='blackout') document.body.classList.add('theme-blackout');
+  else if (theme==='sanctuary') document.body.classList.add('theme-sanctuary');
   else if (theme==='moon') document.body.classList.add('scene-moon');
   else if (theme==='calm') document.body.classList.add('scene-calm');
 
@@ -1135,12 +1245,14 @@ function applySlideEffects(el) {
   const delayMs=parseInt(el.getAttribute('data-delay'),10);
   const btnExtra=parseInt(el.getAttribute('data-btn-extra'),10)||0;
   if (!isNaN(delayMs) && delayMs>0) {
-    el.classList.add('is-waiting'); nextBtn.classList.add('hidden'); returnChoicesBtn.classList.add('hidden');
+    el.classList.add('is-waiting');
+    nextBtn.classList.add('hidden'); returnChoicesBtn.classList.add('hidden'); whyBtn.classList.add('hidden');
     activeTimers.push(setTimeout(()=>{
       el.classList.remove('is-waiting'); el.classList.add('is-revealed');
       const showBtn = () => {
         const list=branches[currentView], isLast=list && currentIndex===list.length-1;
         if (isLast && currentView==='about-me') returnChoicesBtn.classList.remove('hidden');
+        else if (isLast && currentView==='about-you') { returnChoicesBtn.classList.remove('hidden'); whyBtn.classList.remove('hidden'); }
         else if (!el.hasAttribute('data-permanent')) nextBtn.classList.remove('hidden');
       };
       if (btnExtra > 0) activeTimers.push(setTimeout(showBtn, btnExtra));
@@ -1158,7 +1270,7 @@ function updateNavUI(el) {
   }
   navBar.classList.remove('hidden');
   const list=branches[currentView], isLast=currentIndex===list.length-1;
-  const labelMap={'about-me':'About me','about-you':'About you','why-no-contact':'Why no contact?','secret':'Secret'};
+  const labelMap={'about-me':'About me','about-you':'About you','why-no-contact':'Reason','secret':'Secret'};
   pageCounter.textContent=currentView==='normal'?`${currentIndex+1} / ${list.length}`:`${labelMap[currentView]} · ${currentIndex+1} / ${list.length}`;
   progressFill.style.width=`${((currentIndex+1)/list.length)*100}%`;
 
@@ -1167,7 +1279,10 @@ function updateNavUI(el) {
   else {
     if (currentView==='normal' && !locked) nextBtn.classList.remove('hidden');
     else if (currentView==='about-me' && !locked) returnChoicesBtn.classList.remove('hidden');
-    else if (currentView==='about-you') { discoveredWhy=true; returnChoicesBtn.classList.remove('hidden'); whyBtn.classList.remove('hidden'); }
+    else if (currentView==='about-you') {
+      discoveredWhy=true;
+      if (!locked) { returnChoicesBtn.classList.remove('hidden'); whyBtn.classList.remove('hidden'); }
+    }
     else if (currentView==='why-no-contact') { returnChoicesBtn.classList.remove('hidden'); }
   }
 }
