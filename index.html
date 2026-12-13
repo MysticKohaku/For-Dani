@@ -151,6 +151,15 @@ body.scene-calm .nav-btn-primary:hover{background:rgba(255,255,255,.9);border-co
 @keyframes mistReveal{0%{opacity:0;transform:translateY(12px) scale(.98);filter:blur(3px);}100%{opacity:1;transform:translateY(0) scale(1);filter:blur(0);}}
 .italic-only p{font-style:italic;}
 
+/* Whisper Focus Reveal ("Vou sentir falta de estar contigo.") */
+.whisper-reveal.is-waiting .page-content p{opacity:0;filter:blur(10px);transform:scale(.97);}
+.whisper-reveal.is-revealed .page-content{animation:none;opacity:1;transform:none;}
+.whisper-reveal.is-revealed .page-content p{animation:whisperFocus 2.8s cubic-bezier(.22,1,.36,1) forwards;}
+@keyframes whisperFocus{
+  0%{opacity:0;filter:blur(10px);transform:scale(.97);letter-spacing:.06em;}
+  100%{opacity:1;filter:blur(0);transform:scale(1);letter-spacing:.015em;}
+}
+
 .phrase-spotlight{min-height:140px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:24px;}
 .spotlight-line{opacity:0;transform:translateY(8px);transition:opacity 1.35s ease,transform 1.35s cubic-bezier(.22,1,.36,1);margin:0 !important;}
 .spotlight-line.is-shown{opacity:1;transform:translateY(0);}
@@ -277,15 +286,16 @@ body.scene-calm .nav-btn-primary:hover{background:rgba(255,255,255,.9);border-co
   <div class="progress-track"><div id="progress-fill" class="progress-fill"></div></div>
   <div class="pages-stage">
 
-    <!-- NORMAL SLIDES (1-9) -->
+    <!-- NORMAL SLIDES (1-10) -->
     <div class="page is-active" data-branch="normal" data-scene="confetti" data-music="main"><span class="page-label">I.</span><div class="page-content"><p class="slide-hero">Feliz aniversário!!</p></div></div>
-    <div class="page" data-branch="normal"><span class="page-label">II.</span><div class="page-content"><p>Espero que este dia seja diferente de todos os outros,<br>e seja <span class="special">especial</span> de alguma forma.<br>Espero também que até agora tenhas sido feliz,<br>e que ele faça algo de bom hoje!</p></div></div>
-    <div class="page" data-branch="normal"><span class="page-label">III.</span><div class="page-content"><p>Deixei uma caixinha com algumas coisas,<br>Espero que ele te chegue a entregar.</p></div></div>
-    <div class="page" data-branch="normal"><span class="page-label">IV.</span><div class="page-content"><p>Por muito que desgostes de prendas,<br>Decidi mesmo assim entregar alguma coisa.<br>Espero que desgostes e gostes!</p></div></div>
-    <div class="page" data-branch="normal"><span class="page-label">V.</span><div class="page-content"><p>É uma recordação,<br>Para que não te esqueças completamente do Moni.</p></div></div>
-    <div class="page" data-branch="normal"><span class="page-label">VI.</span><div class="page-content"><p>Valorizei muito o tempo que estive contigo,<br>És simplesmente maravilhosa.</p></div></div>
-    <div class="page" data-branch="normal"><span class="page-label">VII.</span><div class="page-content"><p>Ainda te adoro,<br>A maior prova que te adoro é que genuinamente te quero fazer <span class="special">feliz</span>, e adoro-te por aquilo que és.</p></div></div>
-    <div class="page" data-branch="normal"><span class="page-label">VIII.</span><div class="page-content"><p>Já não sou o teu Moni,<br>Mas o meu desejo é o mesmo.</p></div></div>
+    <div class="page" data-branch="normal"><span class="page-label">II.</span><div class="page-content"><p>Espero que este dia seja diferente de todos os outros,<br>e seja <span class="special">especial</span> de alguma forma.</p></div></div>
+    <div class="page" data-branch="normal"><span class="page-label">III.</span><div class="page-content"><p>Espero também que até agora tenhas sido feliz,<br>e que ele faça algo de bom hoje!</p></div></div>
+    <div class="page" data-branch="normal"><span class="page-label">IV.</span><div class="page-content"><p>Deixei uma caixinha com algumas coisas,<br>Espero que ele te chegue a entregar.</p></div></div>
+    <div class="page" data-branch="normal"><span class="page-label">V.</span><div class="page-content"><p>Por muito que desgostes de prendas,<br>Decidi mesmo assim entregar alguma coisa.<br>Espero que desgostes e gostes!</p></div></div>
+    <div class="page" data-branch="normal"><span class="page-label">VI.</span><div class="page-content"><p>É uma recordação,<br>Para que não te esqueças completamente do Moni.</p></div></div>
+    <div class="page" data-branch="normal"><span class="page-label">VII.</span><div class="page-content"><p>Valorizei muito o tempo que estive contigo,<br>És simplesmente maravilhosa.</p></div></div>
+    <div class="page" data-branch="normal"><span class="page-label">VIII.</span><div class="page-content"><p>Ainda te adoro,<br>A maior prova que te adoro é que genuinamente te quero fazer <span class="special">feliz</span>, e adoro-te por aquilo que és.</p></div></div>
+    <div class="page" data-branch="normal"><span class="page-label">IX.</span><div class="page-content"><p>Já não sou o teu Moni,<br>Mas o meu desejo é o mesmo.</p></div></div>
     <div class="page" data-branch="normal" data-theme="deep" data-scene="deep" data-duck="true" data-spotlight="true" data-spotlight-auto="choices" data-phrase-ms="3000">
       <div class="page-content phrase-spotlight">
         <p class="spotlight-line" data-phrases="Já não necessitam de mim,|mas mesmo assim,|quando precisares|Estarei aqui,|À espera,|Porque és importante,|Sempre vais ser.|Obrigado pelo teu tempo."></p>
@@ -333,6 +343,15 @@ body.scene-calm .nav-btn-primary:hover{background:rgba(255,255,255,.9);border-co
     <div class="page" data-branch="about-you"><span class="page-label">About you</span><div class="page-content"><p>És maravilhosa,<br>Adoro-te exatamente por aquilo que és.<br>És melhor daquilo que pensas.</p></div></div>
     <div class="page" data-branch="about-you"><span class="page-label">About you</span><div class="page-content"><p>Dizes que és má.<br>E és.<br>Mas sabes melhor que eu, que também te importas com coisas que não devias.</p></div></div>
     <div class="page" data-branch="about-you"><span class="page-label">About you</span><div class="page-content"><p>És bondosa,<br>Apoias aquilo que pensas que está certo.<br>Adoro isso em ti.</p></div></div>
+    <!-- 5 New Slides added after Slide 8 -->
+    <div class="page" data-branch="about-you"><span class="page-label">About you</span><div class="page-content"><p>Tens muito conhecimento que também gostava de ter, mas fui muito ignorante até agora,<br>Ainda sou.</p></div></div>
+    <div class="page" data-branch="about-you"><span class="page-label">About you</span><div class="page-content"><p>Tens sempre uma fome por conhecimento, investigas sempre coisas que queres saber mais, e ainda chegas a traduzir coisas que só te dão mais conhecimento.</p></div></div>
+    <div class="page" data-branch="about-you"><span class="page-label">About you</span><div class="page-content"><p>É adorável o quanto gostas de ler e aprender, tens uma dedicação incrível por aquilo que gostas, é invejoso.</p></div></div>
+    <div class="page" data-branch="about-you"><span class="page-label">About you</span><div class="page-content"><p>És simplesmente fofa e adorável, mesmo que por vezes sejas essa persona que aparenta ser Goofy.</p></div></div>
+    <div class="page whisper-reveal" data-branch="about-you" data-theme="hush" data-scene="mist" data-duck="true" data-delay="1100" data-btn-extra="1600">
+      <div class="page-content"><p>Vou <span class="special">sentir falta</span> de estar contigo.</p></div>
+    </div>
+
     <div class="page" data-branch="about-you"><span class="page-label">About you</span><div class="page-content"><p>Não precisas de ser melhor daquilo que já és,<br>És <span class="special">suficiente</span>, exatamente como és.<br>Só espero que as outras pessoas consigam valorizar e perceber isso.</p></div></div>
     <div class="page" data-branch="about-you"><span class="page-label">About you</span><div class="page-content"><p>Sabes daquilo que gostas,<br>Adoro os teus gostos específicos,<br>Adoro como te vestes, porque és tu.<br>Não escondes como és.</p></div></div>
     <div class="page" data-branch="about-you"><span class="page-label">About you</span><div class="page-content"><p>Mas escondes os teus <span class="special">sentimentos</span>,<br>Não faças isso com ele,<br>Conta-lhe tudo.</p></div></div>
@@ -421,7 +440,7 @@ body.scene-calm .nav-btn-primary:hover{background:rgba(255,255,255,.9);border-co
 
   </div>
   <div id="nav-bar" class="nav-bar">
-    <span id="page-counter" class="page-counter">1 / 9</span>
+    <span id="page-counter" class="page-counter">1 / 10</span>
     <div class="nav-actions">
       <button id="next-btn" class="nav-btn-primary">Next &rarr;</button>
       <button id="return-choices-btn" class="nav-btn-secondary hidden">Return</button>
@@ -444,7 +463,6 @@ const AUDIO_FILES = {
   'daylight': ['after-moonlight.mp3']
 };
 
-/* Per-track balanced playback volumes (Beginning & After Moonlight raised cleanly) */
 const TRACK_VOL = {
   'main': 0.60,
   'about-me': 0.20,
@@ -455,7 +473,6 @@ const TRACK_VOL = {
 };
 const failedFiles = {};
 
-/* Bimby Photo Loader */
 (function(){
   const img = document.getElementById('bimby-img');
   const fallback = document.getElementById('bimby-fallback');
@@ -474,7 +491,6 @@ const failedFiles = {};
   };
 })();
 
-/* English Opening Descriptions */
 const entranceMessages = [
   "Some words were never meant to be spoken out loud — only kept quietly here, waiting for you.",
   "Every time you open this, something remains between the lines.",
@@ -503,7 +519,6 @@ const entranceMessages = [
   el.textContent = entranceMessages[idx];
 })();
 
-/* Enhanced Noticeable White Background Motes */
 (function(){
   const amb = document.getElementById('white-ambience');
   if (!amb) return;
